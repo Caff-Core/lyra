@@ -1,0 +1,19 @@
+# Lyra documentation
+
+Every document lives in its own folder under `docs/`. Start here.
+
+| Folder | What it holds | Versioning |
+|---|---|---|
+| [`spec/`](spec/) | Original product specification (`LYRA_SPEC.md`) | Historical input; not edited. Where it disagrees with an ADR, the ADR wins. |
+| [`decisions/`](decisions/) | Architecture Decision Records (ADRs) | Numbered and immutable — supersede, don't rewrite |
+| [`plan/`](plan/) | Agreed implementation plan | `implementation-plan-vN.md`; new version when scope changes |
+| [`glossary/`](glossary/) | Agreed project vocabulary | Living document; record changes in its changelog |
+| [`setup/`](setup/) | Prerequisites, environment variables, run commands | Living document; kept current with the code |
+| `animation-contract/` *(planned, step 8)* | Effect formulas, easing, timing and text-layout rules shared by preview and export | `vN.md`; a breaking formula change = new version + regenerated golden vectors |
+
+## Conventions
+
+- **Versioned docs** (plan, animation contract) are never edited in place once agreed, except for typos. A change in meaning creates `vN+1`, and the older version gets a "Superseded by" note at the top.
+- **ADRs** follow [`decisions/TEMPLATE.md`](decisions/TEMPLATE.md). To reverse a decision, add a new ADR and mark the old one `Superseded by NNNN`.
+- **Living docs** (setup, glossary) are updated in the same commit as the code change that affects them.
+- When adding a new document, give it its own folder and add a row to the table above.

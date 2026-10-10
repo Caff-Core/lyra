@@ -1,0 +1,18 @@
+# Root-level ignores. Sub-projects keep their own .gitignore files.
+
+# Environment
+.env
+.env.*
+!.env.example
+
+# Runtime data (uploads, renders) — never commit user media
+data/
+
+# Local tooling artefacts
+ruvector.db
+.claude/settings.local.json
+
+# OS / editor
+.DS_Store
+.idea/
+*.swp

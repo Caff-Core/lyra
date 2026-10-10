@@ -1,0 +1,15 @@
+# Architecture Decision Records
+
+Immutable, numbered records. To change a decision, add a new ADR and mark the old one `Superseded by NNNN`. Use [`TEMPLATE.md`](TEMPLATE.md).
+
+| # | Decision | Status |
+|---|---|---|
+| [0001](0001-monorepo.md) | Single monorepo | Accepted |
+| [0002](0002-local-first-single-user.md) | Local-first, single-user MVP | Accepted |
+| [0003](0003-preview-export-parity.md) | Preview/export parity via dual implementation and golden vectors | Accepted |
+| [0004](0004-effect-model.md) | Effect model: motion layer plus fade layer | Accepted |
+| [0005](0005-render-job-execution.md) | Render jobs run as separate OS processes | Accepted |
+| [0006](0006-read-only-lyrics-with-offset.md) | Lyrics read-only; one global offset nudge | Accepted |
+| [0007](0007-dependencies.md) | Dependency choices | Accepted |
+| [0008](0008-storage-and-retention.md) | Local storage layout and retention | Accepted |
+| [0009](0009-output-presets.md) | User-selectable output presets (video screen size) | Accepted |
