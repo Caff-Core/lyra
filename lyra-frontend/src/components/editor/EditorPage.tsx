@@ -3,8 +3,9 @@ import { ClipRangeSelector } from "@/components/editor/ClipRangeSelector"
 import { ExportDialog } from "@/components/editor/ExportDialog"
 import { LyricList } from "@/components/editor/LyricList"
 import { OffsetNudge } from "@/components/editor/OffsetNudge"
+import { MotionPicker } from "@/components/editor/MotionPicker"
 import { OutputPresetPicker } from "@/components/editor/OutputPresetPicker"
-import { PreviewStage } from "@/components/editor/PreviewStage"
+import { PreviewCanvas } from "@/components/editor/PreviewCanvas"
 import { TransportBar } from "@/components/editor/TransportBar"
 import { UploadPanel } from "@/components/editor/UploadPanel"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
@@ -27,11 +28,12 @@ export function EditorPage() {
       <aside aria-label="Project settings" className="flex flex-col gap-3 lg:row-span-2 lg:overflow-y-auto">
         <UploadPanel />
         <OutputPresetPicker />
+        <MotionPicker />
         <OffsetNudge />
       </aside>
 
       <section aria-label="Preview" className="min-h-64 lg:min-h-0">
-        <PreviewStage events={events} />
+        <PreviewCanvas events={events} />
       </section>
 
       <Card size="sm" className="min-h-64 lg:row-span-2 lg:min-h-0">

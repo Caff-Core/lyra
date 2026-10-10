@@ -1,6 +1,8 @@
 import axios, { AxiosError } from "axios"
 import { z } from "zod"
 
+import type { EffectParams } from "@/lib/effects"
+
 /** Backend client. Shapes mirror docs/api/README.md; responses are validated with zod. */
 
 export const api = axios.create({
@@ -71,6 +73,8 @@ export interface RenderRequest {
   clip: { startMs: number; endMs: number }
   offsetMs: number
   output: { preset: string; tier: string; width: number; height: number; fps: number }
+  defaultEffect: EffectParams
+  lineOverrides: Record<string, EffectParams>
 }
 export type AudioAsset = z.infer<typeof audioAssetSchema>
 export type LyricsAsset = z.infer<typeof lyricsAssetSchema>

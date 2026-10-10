@@ -11,14 +11,16 @@ import subprocess
 import time
 from dataclasses import dataclass
 from pathlib import Path
+from typing import Literal
 
-from PIL import Image, ImageDraw
-from pydantic import BaseModel
+from PIL import Image, ImageDraw, ImageFont
+from pydantic import BaseModel, Field
 
 from app.models.lyrics import LyricEvent
-from app.services.contract import find_active_index, frame_count, frame_source_time_ms
+from app.services.contract import DEFAULT_FONT_SIZE, find_active_index, frame_count, frame_source_time_ms, round_half_up
+from app.services.effects import EffectParams, EffectState, evaluate, glyph_count
 from app.services.media_probe import InvalidMediaError, probe_output
-from app.services.text_layout import layout_text, load_font
+from app.services.text_layout import MARGIN_X_RATIO, layout_text, load_font
 
 logger = logging.getLogger(__name__)
 
@@ -37,6 +39,9 @@ class RenderStyle(BaseModel):
     background_color: str = "#111827"
     text_color: str = "#FFFFFF"
     font_path: Path
+    font_size: float = DEFAULT_FONT_SIZE
+    vertical_position: float = Field(default=0.5, ge=0, le=1)
+    text_align: Literal["left", "center", "right"] = "center"
 
 
 class RenderSpec(BaseModel):
@@ -52,6 +57,8 @@ class RenderSpec(BaseModel):
     height: int
     fps: int
     style: RenderStyle
+    default_effect: EffectParams = EffectParams()
+    line_overrides: dict[str, EffectParams] = {}
     ffmpeg_path: str
     ffprobe_path: str
 
@@ -65,42 +72,156 @@ class RenderFailure(Exception):
         self.message = message
 
 
-# ---- Drawing ----
+# ---- Drawing (animation contract v1 §3, §6) ----
 
 
-@dataclass
+@dataclass(frozen=True)
+class LaidOutText:
+    """Layout of one event's text, independent of time."""
+
+    lines: tuple[str, ...]
+    font: ImageFont.FreeTypeFont
+    font_px: int
+    line_xs: tuple[float, ...]  # left edge of each line
+    baselines: tuple[float, ...]  # absolute baseline y of each line
+    # Per line, the x of each code point (line left + prefix advance).
+    glyph_xs: tuple[tuple[float, ...], ...]
+    top: float  # block top (absolute)
+    bottom: float  # block bottom (absolute)
+    glyph_count: int
+
+
 class FrameRenderer:
-    """Draws frames. Static text means one frame per event, so frames are cached."""
+    """Draws frames per the contract. Frames without motion or fade are cached per event."""
 
-    spec: RenderSpec
+    def __init__(self, spec: RenderSpec) -> None:
+        self.spec = spec
+        self.starts = [event.start_ms for event in spec.events]
+        self._background: bytes | None = None
+        self._static: tuple[int, bytes] | None = None
+        self._layouts: dict[int, LaidOutText] = {}
 
-    def __post_init__(self) -> None:
-        self._cache: dict[int, bytes] = {}
+    # Public API
 
-    def frame_for_event(self, index: int) -> bytes:
-        cached = self._cache.get(index)
-        if cached is None:
-            text = self.spec.events[index].text if index >= 0 else ""
-            cached = self.draw(text).tobytes()
-            # Only the previous frame is reused while playing forward; keep memory flat.
-            self._cache = {index: cached}
-        return cached
-
-    def draw(self, text: str) -> Image.Image:
+    def frame_at(self, time_ms: float) -> bytes:
         spec = self.spec
-        image = Image.new("RGB", (spec.width, spec.height), spec.style.background_color)
-        if not text:
-            return image
-        block = layout_text(text, spec.width, spec.height, spec.style.font_path)
-        font = load_font(spec.style.font_path, block.font_size)
-        draw = ImageDraw.Draw(image)
-        center_x = spec.width / 2
-        center_y = spec.height / 2
+        index = find_active_index(self.starts, spec.events, time_ms, spec.offset_ms)
+        if index < 0 or not spec.events[index].text:
+            return self.background()
+        event = spec.events[index]
+        layout = self.layout(index)
+        effect = spec.line_overrides.get(event.id, spec.default_effect)
+        state = evaluate(
+            effect, event.start_ms, event.end_ms, time_ms, spec.offset_ms, layout.font_px, layout.glyph_count
+        )
+        if state.is_static:
+            if self._static is None or self._static[0] != index:
+                self._static = (index, self.draw(layout, state).tobytes())
+            return self._static[1]
+        return self.draw(layout, state).tobytes()
+
+    def background(self) -> bytes:
+        if self._background is None:
+            self._background = self._new_background().tobytes()
+        return self._background
+
+    # Layout
+
+    def layout(self, index: int) -> LaidOutText:
+        cached = self._layouts.get(index)
+        if cached is not None:
+            return cached
+        spec, style = self.spec, self.spec.style
+        block = layout_text(spec.events[index].text, spec.width, spec.height, style.font_path, style.font_size)
+        font = load_font(style.font_path, block.font_size)
+        ascent, descent = font.getmetrics()
         count = len(block.lines)
-        for i, line in enumerate(block.lines):
-            y = center_y + (i - (count - 1) / 2) * block.line_height_px
-            draw.text((center_x, y), line, font=font, fill=spec.style.text_color, anchor="mm")
-        return image
+        cy = style.vertical_position * spec.height
+        margin = MARGIN_X_RATIO * spec.width
+        line_xs, baselines, glyph_xs = [], [], []
+        for k, line in enumerate(block.lines):
+            width = font.getlength(line)
+            if style.text_align == "left":
+                x = margin
+            elif style.text_align == "right":
+                x = spec.width - margin - width
+            else:
+                x = (spec.width - width) / 2
+            mid_y = cy + (k - (count - 1) / 2) * block.line_height_px
+            line_xs.append(x)
+            baselines.append(mid_y + (ascent - descent) / 2)
+            glyph_xs.append(tuple(x + font.getlength(line[:j]) for j in range(len(line))))
+        half = count * block.line_height_px / 2
+        laid_out = LaidOutText(
+            lines=block.lines,
+            font=font,
+            font_px=block.font_size,
+            line_xs=tuple(line_xs),
+            baselines=tuple(baselines),
+            glyph_xs=tuple(glyph_xs),
+            top=cy - half,
+            bottom=cy + half,
+            glyph_count=glyph_count(block.lines),
+        )
+        # Previous events are never revisited while rendering forward.
+        self._layouts = {index: laid_out}
+        return laid_out
+
+    # Composition (§6)
+
+    def draw(self, layout: LaidOutText, state: EffectState) -> Image.Image:
+        spec = self.spec
+        frame = self._new_background()
+        # Text layer cropped to the block plus room for wave displacement, descenders and
+        # rotated line ends; rotating a small layer is what keeps wobble fast.
+        cx = spec.width / 2
+        cy = spec.style.vertical_position * spec.height
+        left_edge = min(layout.line_xs)
+        right_edge = max(x + layout.font.getlength(line) for x, line in zip(layout.line_xs, layout.lines))
+        wave = max((abs(dy) for dy in state.glyph_dy), default=0.0)
+        # Line ends furthest from the rotation centre move the most.
+        tilt = abs(math.sin(state.rotation)) * max(cx - left_edge, right_edge - cx)
+        pad_y = math.ceil(wave + tilt + layout.font_px)
+        pad_x = layout.font_px
+        # Keep the rotation centre (cx, cy) inside the layer.
+        layer_left = math.floor(min(left_edge, cx)) - pad_x
+        layer_right = math.ceil(max(right_edge, cx)) + pad_x
+        layer_top = math.floor(layout.top) - pad_y
+        layer_bottom = math.ceil(layout.bottom) + pad_y
+        layer = Image.new("RGBA", (layer_right - layer_left, layer_bottom - layer_top), (0, 0, 0, 0))
+        draw = ImageDraw.Draw(layer)
+        color = spec.style.text_color
+
+        if any(state.glyph_dy):
+            g = 0
+            for k, line in enumerate(layout.lines):
+                y = layout.baselines[k] - layer_top
+                for j, char in enumerate(line):
+                    x = layout.glyph_xs[k][j] - layer_left
+                    draw.text((x, y + state.glyph_dy[g]), char, font=layout.font, fill=color, anchor="ls")
+                    g += 1
+                g += 1  # the joining space between lines (§3.4)
+        else:
+            for k, line in enumerate(layout.lines):
+                position = (layout.line_xs[k] - layer_left, layout.baselines[k] - layer_top)
+                draw.text(position, line, font=layout.font, fill=color, anchor="ls")
+
+        if state.opacity < 1.0:
+            lut = [round_half_up(a * state.opacity) for a in range(256)]
+            layer.putalpha(layer.getchannel("A").point(lut))
+
+        if state.rotation:
+            # Pillow rotates counter-clockwise for positive angles; the contract is clockwise-positive.
+            layer = layer.rotate(
+                -math.degrees(state.rotation),
+                resample=Image.Resampling.BILINEAR,  # visually equal to bicubic, ~40% faster
+                center=(cx - layer_left, cy - layer_top),
+            )
+        frame.paste(layer, (layer_left + round_half_up(state.dx), layer_top + round_half_up(state.dy)), layer)
+        return frame
+
+    def _new_background(self) -> Image.Image:
+        return Image.new("RGB", (self.spec.width, self.spec.height), self.spec.style.background_color)
 
 
 # ---- Encoding ----
@@ -149,7 +270,6 @@ def render(spec: RenderSpec, job_dir: Path) -> Path:
     duration_s = total / spec.fps
     partial = job_dir / PARTIAL_FILE
     progress_path = job_dir / PROGRESS_FILE
-    starts = [event.start_ms for event in spec.events]
     renderer = FrameRenderer(spec)
 
     write_json_atomic(progress_path, {"framesWritten": 0, "totalFrames": total})
@@ -164,8 +284,7 @@ def render(spec: RenderSpec, job_dir: Path) -> Path:
         last_report = time.monotonic()
         try:
             for i in range(total):
-                t = frame_source_time_ms(spec.clip_start_ms, i, spec.fps)
-                process.stdin.write(renderer.frame_for_event(find_active_index(starts, spec.events, t, spec.offset_ms)))
+                process.stdin.write(renderer.frame_at(frame_source_time_ms(spec.clip_start_ms, i, spec.fps)))
                 now = time.monotonic()
                 if now - last_report >= PROGRESS_INTERVAL_S:
                     write_json_atomic(progress_path, {"framesWritten": i + 1, "totalFrames": total})

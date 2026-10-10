@@ -9,7 +9,7 @@ POST /renders ─► validate (assets, preset, clip, ffmpeg present)
               ─► re-parse LRC with the audio duration
               ─► JobManager.submit: data/renders/<jobId>/job.json, status "queued"
 monitor loop ─► python -m app.render <jobDir>   (own process group)
-worker       ─► for each frame: source time → active event → cached RGB frame → ffmpeg stdin
+worker       ─► for each frame: source time → active event → effect state → RGB frame → ffmpeg stdin
              ─► ffmpeg: H.264 + AAC + faststart → output.partial.mp4
              ─► ffprobe verification → rename to output.mp4 → exit 0
 monitor loop ─► status "completed", progress 100, downloadUrl set
@@ -39,7 +39,19 @@ A clip starting partway through a line shows that line on frame 0. This is teste
 | Colours | Background `#111827`, text `#FFFFFF` (configurable in step 10) |
 | Anchor | Each line is drawn centred (`anchor="mm"`) at the frame's horizontal centre |
 
-Frames are cached per active event (static text = identical frames), and only the last frame is kept in memory.
+## Frame drawing (contract v1 §6)
+
+`FrameRenderer.frame_at(t)` in `app/services/renderer.py`:
+
+1. Find the active event. No event, or a break → the cached background frame.
+2. Layout per event (wrap, font, line x, baselines, per-glyph x), cached for the current event only.
+3. Pick the effect: `lineOverrides[event.id]`, else `defaultEffect`. Evaluate it (`app/services/effects.py`).
+4. **Static fast path:** opacity 1 with no motion → one cached frame per event.
+5. Otherwise draw onto a transparent RGBA layer **cropped to the text block**, with padding for wave displacement, descenders and the rotated line ends:
+   - `wave` draws code point by code point at prefix-advance x plus `glyphDy`; other motions draw whole lines (equivalent under the contract, and kerning stays exact).
+   - Opacity scales the layer's alpha with a lookup table.
+   - Rotation: `layer.rotate(−degrees, BILINEAR, center=(cx, cy))`. Pillow is counter-clockwise-positive; bilinear looked identical to bicubic at 1080p and is ~40 % faster.
+   - The layer is pasted at its offset plus `(dx, dy)`, **rounded to whole pixels** (the preview draws sub-pixel, so they can differ by ≤ 0.5 px).
 
 ## FFmpeg invocation
 
@@ -83,11 +95,29 @@ Clips ending at the very end of a song can carry up to ~0.1 s less audio than vi
 | finished | older than `LYRA_RETENTION_HOURS` | swept |
 | any | API shutdown | running jobs killed; the next startup wipes `data/renders/` |
 
-## Performance (reference)
+## Performance (reference, dev machine)
 
-About 3.3 s wall time for a 14 s 1080×1920 clip on the dev machine (≈130 fps, static text). Frame caching means encoding dominates. Effects (step 9) remove that cache, so expect it to become slower.
+| Clip | Effect | Wall time | vs real time |
+|---|---|---|---|
+| 14 s, 1080×1920 | none (cached frames) | 3.3 s | 0.24× |
+| 20 s, 1920×1080 | wave, intensity 0.6 | 14.2 s | 0.71× |
+| 20 s, 1920×1080 | wobble, intensity 0.6 | 17.3 s | 0.87× |
+
+Worst case for a 5-minute clip is about 4–5 minutes. Rotation dominated wobble until the text layer was cropped to the block and switched to bilinear resampling (42 s → 17 s).
+
+## Preview/export parity check (step 9)
+
+Method: render frames 3, 9, 36 and 60 of a 0:04–0:07 clip in the browser preview (`canvas.toDataURL` at full resolution) and in the exported MP4 (`ffmpeg -vf select=eq(n\,N)`), then compare text masks (luminance > 128).
+
+| Motion | Text-mask IoU | Centroid offset | Bounding boxes |
+|---|---|---|---|
+| wave | 0.89–0.90 | 1.0–1.8 px | within 1 px |
+| wobble | 0.82–0.83 | 1.7–2.9 px | within 2 px |
+
+Frame 3 (100 ms into a line) is mid-fade in both. The preview's peak luminance is exactly the contract value (smoothstep(0.4) = 0.352 → 105); the export reads 116 after H.264/yuv420 encoding. IoU below 1 comes from anti-aliasing and compression at glyph edges (contract §9), not from misplacement. Automating this check is part of the step 11 Playwright suite.
 
 ## Changelog
 
 - 2026-10-10 — Static export pipeline (step 7).
 - 2026-10-10 — Timing and layout now defined by the animation contract v1; frame count uses round-half-up (step 8).
+- 2026-10-10 — Effects (fade, wave, wobble), cropped-layer composition, performance and parity results (step 9).

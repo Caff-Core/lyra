@@ -72,9 +72,13 @@ Queues an MP4 export. Body (the project):
   "audioId": "aud_…", "lyricsId": "lrc_…",
   "clip": { "startMs": 6000, "endMs": 15000 },
   "offsetMs": 0,
-  "output": { "preset": "mobile", "tier": "1080p", "width": 1080, "height": 1920, "fps": 30 }
+  "output": { "preset": "mobile", "tier": "1080p", "width": 1080, "height": 1920, "fps": 30 },
+  "defaultEffect": { "motion": "wave", "intensity": 0.35, "speed": 1.0, "enterMs": 250, "exitMs": 250 },
+  "lineOverrides": { "evt_3": { "motion": "wobble", "intensity": 0.6, "speed": 1.5, "enterMs": 0, "exitMs": 400 } }
 }
 ```
+
+`defaultEffect` and `lineOverrides` are optional. Defaults: `{motion: "none", intensity: 0.35, speed: 1, enterMs: 250, exitMs: 250}` and `{}`. Ranges are in [animation contract v1 §4](../animation-contract/v1.md); out-of-range values are rejected, not clamped.
 
 → `202`, with a job (same shape as GET below).
 
@@ -83,7 +87,8 @@ Queues an MP4 export. Body (the project):
 | 404 | `asset_not_found` | Audio or lyrics unknown or expired |
 | 422 | `invalid_clip` | Ends after the audio, shorter than 500 ms, or longer than `LYRA_MAX_CLIP_DURATION_S` |
 | 422 | `invalid_output` | width/height/fps don't match the preset and tier in `shared/output-presets.json` |
-| 422 | `validation_error` | Schema violations (negative start, `offsetMs` outside ±5000, unknown preset) |
+| 422 | `invalid_override` | A `lineOverrides` key isn't an event ID of these lyrics (`details.eventIds`) |
+| 422 | `validation_error` | Schema violations (negative start, `offsetMs` outside ±5000, unknown preset, effect values out of range) |
 | 503 | `ffmpeg_unavailable` | ffmpeg or ffprobe missing |
 
 ## `GET /api/v1/renders/{jobId}`
@@ -110,4 +115,4 @@ Pipeline details: [`docs/rendering/`](../rendering/README.md).
 
 ## Changelog
 
-- 2026-10-10 — Health (step 3); asset uploads and lyrics fetch (step 5); renders (step 7).
+- 2026-10-10 — Health (step 3); asset uploads and lyrics fetch (step 5); renders (step 7); effects in render requests (step 9).

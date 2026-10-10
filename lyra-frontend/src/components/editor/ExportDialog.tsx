@@ -30,6 +30,8 @@ function useProjectRequest() {
   const clip = useEditorStore((s) => s.clip)
   const offsetMs = useEditorStore((s) => s.offsetMs)
   const output = useEditorStore((s) => s.output)
+  const defaultEffect = useEditorStore((s) => s.defaultEffect)
+  const lineOverrides = useEditorStore((s) => s.lineOverrides)
   return buildRenderRequest({
     audioId: audio?.status === "ready" ? audio.asset!.id : null,
     audioDurationMs: audio?.asset?.durationMs ?? null,
@@ -37,6 +39,8 @@ function useProjectRequest() {
     clip,
     offsetMs,
     output,
+    defaultEffect,
+    lineOverrides,
   })
 }
 
@@ -167,6 +171,11 @@ function Summary({ request }: { request: RenderRequest }) {
       <dt className="text-muted-foreground">Clip</dt>
       <dd className="tabular-nums">
         {formatTime(clip.startMs)} – {formatTime(clip.endMs)} ({formatTime(clip.endMs - clip.startMs)})
+      </dd>
+      <dt className="text-muted-foreground">Effect</dt>
+      <dd className="capitalize">
+        {request.defaultEffect.motion === "none" ? "No motion" : request.defaultEffect.motion}
+        {request.defaultEffect.enterMs || request.defaultEffect.exitMs ? " · fade" : ""}
       </dd>
       <dt className="text-muted-foreground">Nudge</dt>
       <dd className="tabular-nums">{offsetMs === 0 ? "None" : `${offsetMs > 0 ? "+" : ""}${offsetMs} ms`}</dd>

@@ -41,7 +41,12 @@ def wait_for(client: TestClient, job_id: str, statuses: set[str], timeout_s: flo
 
 
 def test_render_download_and_delete(client: TestClient, assets: dict[str, str], settings: Settings) -> None:
-    created = client.post("/api/v1/renders", json=request_body(assets))
+    body = request_body(
+        assets,
+        defaultEffect={"motion": "wave", "intensity": 0.5, "speed": 1, "enterMs": 200, "exitMs": 200},
+        lineOverrides={"evt_1": {"motion": "wobble", "intensity": 1, "speed": 2, "enterMs": 0, "exitMs": 0}},
+    )
+    created = client.post("/api/v1/renders", json=body)
     assert created.status_code == 202
     job = created.json()
     assert job["status"] in {"queued", "processing"}
@@ -105,6 +110,10 @@ def test_jobs_queue_beyond_concurrency(client: TestClient, assets: dict[str, str
         ({"output": {**OUTPUT_720, "width": 1300}}, 422, "invalid_output"),
         ({"output": {**OUTPUT_720, "fps": 60}}, 422, "invalid_output"),
         ({"output": {**OUTPUT_720, "preset": "ultrawide"}}, 422, "validation_error"),
+        ({"defaultEffect": {"motion": "spin"}}, 422, "validation_error"),
+        ({"defaultEffect": {"motion": "wave", "intensity": 1.5}}, 422, "validation_error"),
+        ({"defaultEffect": {"motion": "wave", "speed": 0.1}}, 422, "validation_error"),
+        ({"lineOverrides": {"evt_99": {"motion": "wave"}}}, 422, "invalid_override"),
         ({"audioId": "aud_" + "0" * 32}, 404, "asset_not_found"),
         ({"lyricsId": "../../etc"}, 404, "asset_not_found"),
     ],

@@ -58,6 +58,11 @@ def submit_render(
 
     # Stored lyrics were validated on upload; re-parse so the final event ends at the audio end.
     events = parse_lrc(store.file_path(lyrics).read_bytes(), audio_duration_ms=audio.duration_ms).events
+    unknown = sorted(set(request.line_overrides) - {event.id for event in events})
+    if unknown:
+        raise AppError(
+            422, "invalid_override", "Line overrides refer to lines that don't exist", {"eventIds": unknown[:20]}
+        )
     audio_path = store.file_path(audio)
 
     def build_spec(job_id: str) -> RenderSpec:
@@ -72,6 +77,8 @@ def submit_render(
             height=output.height,
             fps=output.fps,
             style=RenderStyle(font_path=DEFAULT_FONT_PATH),
+            default_effect=request.default_effect,
+            line_overrides=request.line_overrides,
             ffmpeg_path=settings.ffmpeg_path,
             ffprobe_path=settings.ffprobe_path,
         )

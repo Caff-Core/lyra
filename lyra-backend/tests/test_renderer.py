@@ -8,6 +8,7 @@ from app.core.shared import DEFAULT_FONT_PATH, load_output_presets
 from app.models.lyrics import LyricEvent
 from app.services.media_probe import probe_output
 from app.services.contract import DEFAULT_FONT_SIZE, find_active_index, font_size_px, frame_count, frame_source_time_ms
+from app.services.effects import EffectParams
 from app.services.renderer import FrameRenderer, RenderSpec, RenderStyle, render
 from app.services.text_layout import MARGIN_X_RATIO, layout_text
 from tests.conftest import FIXTURES, requires_ffmpeg
@@ -90,17 +91,61 @@ class TestLayout:
         assert block.font_size < font_size_px(DEFAULT_FONT_SIZE, 640, 360)
 
 
-class TestFrames:
-    def test_blank_and_text_frames(self) -> None:
-        renderer = FrameRenderer(make_spec())
-        blank = Image.frombytes("RGB", (640, 360), renderer.frame_for_event(-1))
-        text = Image.frombytes("RGB", (640, 360), renderer.frame_for_event(0))
-        assert blank.getcolors() == [(640 * 360, (0x11, 0x18, 0x27))]
-        assert max(text.convert("L").getdata()) > 200  # white text drawn
+NO_FADE = EffectParams(enter_ms=0, exit_ms=0)
 
-    def test_frames_are_cached_per_event(self) -> None:
-        renderer = FrameRenderer(make_spec())
-        assert renderer.frame_for_event(0) is renderer.frame_for_event(0)
+
+def frame(renderer: FrameRenderer, time_ms: float) -> Image.Image:
+    spec = renderer.spec
+    return Image.frombytes("RGB", (spec.width, spec.height), renderer.frame_at(time_ms))
+
+
+def text_bbox(image: Image.Image) -> tuple[int, int, int, int] | None:
+    """Bounding box of bright (text) pixels."""
+    return image.convert("L").point(lambda v: 255 if v > 128 else 0).getbbox()
+
+
+class TestFrames:
+    def test_blank_break_and_text_frames(self) -> None:
+        renderer = FrameRenderer(make_spec(default_effect=NO_FADE))
+        assert frame(renderer, 500).getcolors() == [(640 * 360, (0x11, 0x18, 0x27))]  # before any line
+        assert frame(renderer, 4000).getcolors() == [(640 * 360, (0x11, 0x18, 0x27))]  # break
+        assert max(frame(renderer, 2000).convert("L").getdata()) > 200  # white text drawn
+
+    def test_static_frames_are_cached_per_event(self) -> None:
+        renderer = FrameRenderer(make_spec(default_effect=NO_FADE))
+        assert renderer.frame_at(1500) is renderer.frame_at(2500)
+
+    def test_fade_in_and_out(self) -> None:
+        renderer = FrameRenderer(make_spec(default_effect=EffectParams(enter_ms=500, exit_ms=500)))
+        brightness = [max(frame(renderer, t).convert("L").getdata()) for t in (1000, 1250, 2000, 2900)]
+        assert brightness[0] < 40  # first frame of the line: opacity 0
+        assert brightness[0] < brightness[1] < brightness[2]
+        assert brightness[3] < brightness[2]
+
+    def test_wave_moves_glyphs_vertically(self) -> None:
+        renderer = FrameRenderer(make_spec(default_effect=EffectParams(motion="wave", intensity=1, enter_ms=0, exit_ms=0)))
+        static = text_bbox(frame(FrameRenderer(make_spec(default_effect=NO_FADE)), 1250))
+        waved = text_bbox(frame(renderer, 1250))  # s = 0.25: glyph 0 at +A (down)
+        assert static and waved
+        assert waved[3] > static[3]  # bottom pushed down by the wave
+
+    def test_wobble_rotates_clockwise(self) -> None:
+        effect = EffectParams(motion="wobble", intensity=1, speed=1, enter_ms=0, exit_ms=0)
+        spec = make_spec(events=[LyricEvent(id="evt_0", start_ms=0, end_ms=5000, text="WWWWWWWWWWWW")], default_effect=effect)
+        image = frame(FrameRenderer(spec), 312.5).convert("L")  # s = 0.3125: sin(2π·0.8·s) = 1, max tilt
+        # Clockwise on screen: the right end is lower than the left end.
+        width = image.width
+        def ink_center_y(x0: int, x1: int) -> float:
+            ys = [y for y in range(image.height) for x in range(x0, x1) if image.getpixel((x, y)) > 128]
+            return sum(ys) / len(ys)
+        assert ink_center_y(width // 2 + 100, width // 2 + 200) > ink_center_y(width // 2 - 200, width // 2 - 100)
+
+    def test_line_override_beats_default(self) -> None:
+        spec = make_spec(
+            default_effect=EffectParams(enter_ms=1000, exit_ms=0),
+            line_overrides={"evt_0": NO_FADE},
+        )
+        assert max(frame(FrameRenderer(spec), 1000).convert("L").getdata()) > 200
 
 
 def extract_frame(video: Path, at_s: float, out: Path) -> Image.Image:
@@ -115,7 +160,7 @@ def extract_frame(video: Path, at_s: float, out: Path) -> Image.Image:
 class TestRender:
     def test_clip_mid_lyric_shows_line_immediately(self, tmp_path: Path) -> None:
         # Clip starts at 2.0 s, halfway through "One" (1-3 s): first frame must show it.
-        spec = make_spec(clip_start_ms=2000, clip_end_ms=4000)
+        spec = make_spec(clip_start_ms=2000, clip_end_ms=4000, default_effect=NO_FADE)
         output = render(spec, tmp_path)
         first = extract_frame(output, 0, tmp_path / "first.png")
         later = extract_frame(output, 1.5, tmp_path / "later.png")  # source 3.5 s: break

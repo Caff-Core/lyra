@@ -4,6 +4,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest"
 
 import { ExportDialog } from "@/components/editor/ExportDialog"
 import * as api from "@/lib/api"
+import { DEFAULT_EFFECT } from "@/lib/effects"
 import { DEFAULT_OUTPUT } from "@/lib/presets"
 import { useEditorStore } from "@/stores/editorStore"
 
@@ -68,6 +69,8 @@ function readyProject() {
     clip: { startMs: 2000, endMs: 4000 },
     offsetMs: 0,
     output: DEFAULT_OUTPUT,
+    defaultEffect: DEFAULT_EFFECT,
+    lineOverrides: {},
     renderJobId: null,
   })
 }
@@ -104,6 +107,8 @@ describe("ExportDialog", () => {
       clip: { startMs: 2000, endMs: 4000 },
       offsetMs: 0,
       output: { preset: "desktop", tier: "1080p", width: 1920, height: 1080, fps: 30 },
+      defaultEffect: { motion: "none", intensity: 0.35, speed: 1, enterMs: 250, exitMs: 250 },
+      lineOverrides: {},
     })
     const link = await screen.findByRole("button", { name: /download mp4/i }, { timeout: 3000 })
     expect(link).toHaveAttribute("href", "http://localhost:8000/api/v1/renders/job_1/download")

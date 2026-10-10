@@ -5,6 +5,7 @@
 import vectors from "@shared/golden-vectors.json"
 import { describe, expect, it } from "vitest"
 
+import { evaluateEffect, type EffectParams } from "@/lib/effects"
 import { fontSizePx } from "@/lib/layout"
 import { findActiveEventIndex, frameCount, frameSourceTimeMs } from "@/lib/timing"
 
@@ -38,8 +39,26 @@ describe("golden vectors", () => {
     }
   })
 
-  it("has effect vectors for step 9", () => {
-    const names = vectors.effects.map((e) => e.name)
-    expect(names).toEqual(expect.arrayContaining(["fade-default", "wave-default", "wobble-default", "fade-short-line"]))
+  it.each(vectors.effects.map((v) => [v.name, v] as const))("effect %s", (_, v) => {
+    const tol = vectors.tolerance
+    for (const c of v.cases) {
+      const got = evaluateEffect(
+        v.effect as EffectParams,
+        v.event.startMs,
+        v.event.endMs,
+        c.timeMs,
+        c.offsetMs,
+        v.fontPx,
+        v.glyphCount
+      )
+      const e = c.expected
+      const where = JSON.stringify(c)
+      expect(Math.abs(got.opacity - e.opacity), where).toBeLessThanOrEqual(tol.opacity)
+      expect(Math.abs(got.rotation - e.rotation), where).toBeLessThanOrEqual(tol.rad)
+      expect(Math.abs(got.dx - e.dx), where).toBeLessThanOrEqual(tol.px)
+      expect(Math.abs(got.dy - e.dy), where).toBeLessThanOrEqual(tol.px)
+      expect(got.glyphDy).toHaveLength(e.glyphDy.length)
+      got.glyphDy.forEach((dy, i) => expect(Math.abs(dy - e.glyphDy[i]), where).toBeLessThanOrEqual(tol.px))
+    }
   })
 })

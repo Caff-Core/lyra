@@ -21,6 +21,10 @@ src/
 ├── hooks/                  # useLyrics, useAudioUpload/useLyricsUpload, useRender*, useTransportShortcuts
 ├── lib/
 │   ├── api.ts              # axios client, zod response schemas, ApiError, render endpoints
+│   ├── effects.ts          # Contract §4-§5: EffectParams, DEFAULT_EFFECT, evaluateEffect()
+│   ├── fonts.ts            # Loads shared/fonts Inter TTF via FontFace (same file as the exporter)
+│   ├── frame.ts            # FrameDrawer: contract §6 composition onto a canvas
+│   ├── layout.ts           # Contract §3: font scaling, wrap, layoutText, lineX
 │   ├── project.ts          # buildRenderRequest(): project → POST /renders body, or why it's blocked
 │   ├── presets.ts          # Output presets, loaded from shared/output-presets.json
 │   ├── timing.ts           # Pure time math: active event lookup, clip validation, m:ss.xx format/parse
@@ -48,6 +52,17 @@ Keep test files **out of** `src/routes/` (put route tests next to `router.tsx`).
 - **Server state** (lyrics) goes through TanStack Query: `["lyrics", lyricsId, audioId]`. When the audio is ready, lyrics are re-fetched with `audioId` so the final event ends at the audio end.
 - Audio plays from a local object URL of the user's file (ADR 0013). It's revoked when replaced or removed.
 
+## Preview canvas
+
+`PreviewCanvas` draws with `FrameDrawer` at the **full output resolution** (e.g. 1920×1080), scaled down with CSS, so its pixels correspond 1:1 to the export.
+- While playing, a rAF loop redraws every frame from `audio.currentTime`.
+- While paused, it redraws only on change: a seek (`currentTimeMs`), lyrics, nudge, effect, overrides or size.
+- The lyric font loads once through `FontFace`. Until it's ready the canvas shows just the background, and if it fails the browser default font is used.
+- Vertical placement uses `fontBoundingBoxAscent/Descent` with `textBaseline = "alphabetic"`, never `"middle"` (contract §3.3).
+- The canvas has `role="img"` and an `aria-label` with the current line.
+
+Effects: `editorStore.defaultEffect` / `lineOverrides` use the contract wire format and go straight into the render request. `MotionPicker` sets the default motion; intensity, speed, fades and per-line overrides arrive with the step 10 effect panel. Uploading or removing lyrics clears `lineOverrides`, because event IDs belong to one file.
+
 ## Export
 
 `ExportDialog` holds the trigger button and the dialog.
@@ -73,7 +88,8 @@ Keep test files **out of** `src/routes/` (put route tests next to `router.tsx`).
 
 ## Testing
 
-- `bun run test` runs unit tests (`lib/*`), component tests (`LyricList`, `Slider`) and route rendering (`router.test.tsx`, memory history).
+- `bun run test` runs unit tests (`lib/*`, including `goldenVectors.test.ts` against the shared contract vectors), component tests (`LyricList`, `Slider`, `ExportDialog`) and route rendering (`router.test.tsx`, memory history).
+- jsdom has no canvas or `FontFace`: `fonts.ts` no-ops there and the preview draws nothing. Canvas output is verified by the browser parity check (`docs/rendering/`).
 - `src/test/setup.ts` stubs the jsdom gaps: `matchMedia`, `ResizeObserver`, `scrollIntoView`, object URLs.
 - base-ui range inputs aren't in jsdom's accessibility tree. Query `input[type="range"]` in unit tests; real browsers expose them normally.
 - `bun run typecheck` is `tsc -b`. Plain `tsc --noEmit` checks nothing with project references.
@@ -82,3 +98,4 @@ Keep test files **out of** `src/routes/` (put route tests next to `router.tsx`).
 
 - 2026-10-10 — Initial editor (step 6): routing, stores, upload, playback, lyric list, clip range, nudge, video-size picker.
 - 2026-10-10 — Export dialog (step 7).
+- 2026-10-10 — Canvas preview, effects, motion picker (step 9).

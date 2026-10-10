@@ -11,6 +11,7 @@ import sys
 import pytest
 
 from app.models.lyrics import LyricEvent
+from app.services.effects import EffectParams, evaluate
 from app.services.contract import (
     CONTRACT_VERSION,
     find_active_index,
@@ -60,7 +61,23 @@ def test_font_size() -> None:
         assert font_size_px(vector["fontSize"], vector["width"], vector["height"]) == vector["expectedPx"], vector
 
 
-def test_effect_vectors_present_for_step_9() -> None:
-    # Effects are implemented in step 9; until then just pin the vector set's shape.
-    names = {v["name"] for v in VECTORS["effects"]}
-    assert {"fade-default", "wave-default", "wobble-default", "fade-short-line"} <= names
+@pytest.mark.parametrize("vector", VECTORS["effects"], ids=lambda v: v["name"])
+def test_effects(vector: dict) -> None:
+    effect = EffectParams.model_validate(vector["effect"])
+    event = vector["event"]
+    for case in vector["cases"]:
+        got = evaluate(
+            effect,
+            event["startMs"],
+            event["endMs"],
+            case["timeMs"],
+            case["offsetMs"],
+            vector["fontPx"],
+            vector["glyphCount"],
+        )
+        expected = case["expected"]
+        assert got.opacity == pytest.approx(expected["opacity"], abs=TOL["opacity"]), case
+        assert got.rotation == pytest.approx(expected["rotation"], abs=TOL["rad"]), case
+        assert got.dx == pytest.approx(expected["dx"], abs=TOL["px"]), case
+        assert got.dy == pytest.approx(expected["dy"], abs=TOL["px"]), case
+        assert got.glyph_dy == pytest.approx(tuple(expected["glyphDy"]), abs=TOL["px"]), case

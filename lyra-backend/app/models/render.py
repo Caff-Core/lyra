@@ -5,6 +5,7 @@ from pydantic import Field
 
 from app.core.shared import PresetId, Tier
 from app.models.base import ApiModel
+from app.services.effects import EffectParams
 
 JobStatus = Literal["queued", "processing", "completed", "failed", "cancelled"]
 
@@ -33,6 +34,9 @@ class RenderRequest(ApiModel):
     clip: ClipRange
     offset_ms: int = Field(default=0, ge=-OFFSET_LIMIT_MS, le=OFFSET_LIMIT_MS)
     output: OutputSpec
+    default_effect: EffectParams = EffectParams()
+    # Keyed by event id (evt_N); every key must exist in the lyrics.
+    line_overrides: dict[str, EffectParams] = Field(default_factory=dict, max_length=2000)
 
 
 class RenderErrorInfo(ApiModel):

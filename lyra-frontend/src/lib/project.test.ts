@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest"
 
+import { DEFAULT_EFFECT } from "@/lib/effects"
 import { DEFAULT_OUTPUT } from "@/lib/presets"
 import { buildRenderRequest, type ProjectSnapshot } from "@/lib/project"
 
@@ -10,6 +11,8 @@ const ready: ProjectSnapshot = {
   clip: { startMs: 2000.4, endMs: 4000 },
   offsetMs: -250,
   output: DEFAULT_OUTPUT,
+  defaultEffect: { ...DEFAULT_EFFECT, motion: "wave" },
+  lineOverrides: { evt_2: { ...DEFAULT_EFFECT, motion: "wobble" } },
 }
 
 describe("buildRenderRequest", () => {
@@ -22,6 +25,8 @@ describe("buildRenderRequest", () => {
         clip: { startMs: 2000, endMs: 4000 },
         offsetMs: -250,
         output: { preset: "desktop", tier: "1080p", width: 1920, height: 1080, fps: 30 },
+        defaultEffect: { motion: "wave", intensity: 0.35, speed: 1, enterMs: 250, exitMs: 250 },
+        lineOverrides: { evt_2: { motion: "wobble", intensity: 0.35, speed: 1, enterMs: 250, exitMs: 250 } },
       },
     })
   })
