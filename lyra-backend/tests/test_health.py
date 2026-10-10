@@ -1,14 +1,7 @@
-import shutil
-
-import pytest
 from fastapi.testclient import TestClient
 
 from app.core.config import Settings
-
-requires_ffmpeg = pytest.mark.skipif(
-    shutil.which("ffmpeg") is None or shutil.which("ffprobe") is None,
-    reason="ffmpeg/ffprobe not installed",
-)
+from tests.conftest import requires_ffmpeg
 
 
 @requires_ffmpeg

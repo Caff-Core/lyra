@@ -5,7 +5,9 @@ Living document. Things knowingly left unresolved, with the trigger for fixing t
 | ID | Issue | Risk | Fix when | Fix |
 |---|---|---|---|---|
 | KI-001 | CORS allows all origins (`LYRA_CORS_ORIGINS` defaults to `*`) **with** `allow_credentials=True` in `lyra-backend/app/main.py` | Any site open in the user's browser can call the local API. Low while single-user/local (ADR 0002). | **Before any deployment** or public exposure | Set `LYRA_CORS_ORIGINS` to the frontend origin(s) and drop the default; set `allow_credentials=False` (no auth/cookies in MVP). |
+| KI-002 | Upload size limits are checked while copying from Starlette's spooled temp file, i.e. **after** the whole multipart body has been received | A huge upload still uses bandwidth and temp disk before it's rejected. Negligible locally. | Before any deployment | Cap the body at the reverse proxy (e.g. nginx `client_max_body_size`) and/or reject on `Content-Length` in middleware. |
 
 ## Changelog
 
 - 2026-10-10 — KI-001 added; fix deferred to deployment at the owner's request.
+- 2026-10-10 — KI-002 added (step 5).

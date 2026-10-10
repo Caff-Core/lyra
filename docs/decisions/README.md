@@ -16,3 +16,4 @@ Immutable, numbered records. To change a decision, add a new ADR and mark the ol
 | [0010](0010-test-tooling.md) | Test tooling (httpx2, Vitest + jsdom) | Accepted |
 | [0011](0011-api-conventions.md) | API conventions: versioned routes, camelCase, error envelope, health | Accepted |
 | [0012](0012-lrc-parsing-rules.md) | LRC parsing: lenient on noise, strict on corrupt timing | Accepted |
+| [0013](0013-asset-uploads.md) | Asset upload validation and handling | Accepted |

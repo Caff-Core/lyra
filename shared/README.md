@@ -3,7 +3,10 @@
 Fixtures consumed by **both** the backend (pytest) and frontend (Vitest) test suites.
 Changing a file here changes the contract for both runtimes — update both implementations in the same commit.
 
-Planned contents:
+## Contents
 
-- `golden-vectors.json` — effect inputs and expected outputs at fixed timestamps (see `docs/decisions/0003-preview-export-parity.md`).
-- `fixtures/` — synthetic, distributable test media (e.g. 20 s sine-wave WAV and matching LRC).
+| Path | What | Notes |
+|---|---|---|
+| `fixtures/tone-20s.mp3` | 20 s synthetic tone; pitch steps up every 4 s | Regenerate with `fixtures/generate.sh` (needs ffmpeg). Safe to distribute. |
+| `fixtures/tone-20s.lrc` | Matching lyrics: metadata, a multi-timestamp line, a break | Lines change on the 4 s pitch steps, so sync can be checked by ear |
+| `golden-vectors.json` | *(planned, step 8)* Effect inputs and expected outputs | See ADR 0003 |
