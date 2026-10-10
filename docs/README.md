@@ -9,6 +9,7 @@ Every document lives in its own folder under `docs/`. Start here.
 | [`plan/`](plan/) | Agreed implementation plan | `implementation-plan-vN.md`; new version when scope changes |
 | [`glossary/`](glossary/) | Agreed project vocabulary | Living document; record changes in its changelog |
 | [`api/`](api/) | Endpoint reference: requests, responses, error codes | Living document; changelog at the bottom |
+| [`frontend/`](frontend/) | Frontend structure, adding pages, state/clock rules, keyboard, testing | Living document; changelog at the bottom |
 | [`lrc-parsing/`](lrc-parsing/) | Exact LRC parser behaviour: formats, offset sign, breaks, ties, end times | Living document; changelog at the bottom |
 | [`known-issues/`](known-issues/) | Deferred fixes and accepted risks, with the trigger for fixing each | Living document; changelog at the bottom |
 | [`setup/`](setup/) | Prerequisites, environment variables, run commands | Living document; kept current with the code |

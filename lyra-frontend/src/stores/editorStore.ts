@@ -1,0 +1,108 @@
+import { create } from "zustand"
+
+import type { AudioAsset, LyricsAsset } from "@/lib/api"
+import { DEFAULT_OUTPUT, resolveOutput, type OutputSettings, type PresetId, type Tier } from "@/lib/presets"
+import { defaultClip, type Clip } from "@/lib/timing"
+
+/**
+ * The project (see docs/glossary): browser-only editor state sent to the render API.
+ * Playback state lives in playerStore so it can change often without touching this.
+ */
+
+export type UploadStatus = "uploading" | "ready" | "error"
+
+export interface AudioSlot {
+  fileName: string
+  /** Local object URL; the browser plays the user's own file (ADR 0013). */
+  objectUrl: string
+  status: UploadStatus
+  progress: number
+  asset: AudioAsset | null
+  error: string | null
+}
+
+export interface LyricsSlot {
+  fileName: string
+  status: UploadStatus
+  asset: LyricsAsset | null
+  error: string | null
+}
+
+interface EditorState {
+  audio: AudioSlot | null
+  lyrics: LyricsSlot | null
+  clip: Clip | null
+  offsetMs: number
+  output: OutputSettings
+
+  startAudioUpload: (file: File) => void
+  setAudioProgress: (progress: number) => void
+  audioUploaded: (asset: AudioAsset) => void
+  audioFailed: (message: string) => void
+  clearAudio: () => void
+
+  startLyricsUpload: (file: File) => void
+  lyricsUploaded: (asset: LyricsAsset) => void
+  lyricsFailed: (message: string) => void
+  clearLyrics: () => void
+
+  setClip: (clip: Clip) => void
+  setOffsetMs: (offsetMs: number) => void
+  setOutput: (preset: PresetId, tier: Tier) => void
+}
+
+function revoke(slot: AudioSlot | null) {
+  if (slot) URL.revokeObjectURL(slot.objectUrl)
+}
+
+export const useEditorStore = create<EditorState>()((set, get) => ({
+  audio: null,
+  lyrics: null,
+  clip: null,
+  offsetMs: 0,
+  output: DEFAULT_OUTPUT,
+
+  startAudioUpload: (file) => {
+    revoke(get().audio)
+    set({
+      audio: {
+        fileName: file.name,
+        objectUrl: URL.createObjectURL(file),
+        status: "uploading",
+        progress: 0,
+        asset: null,
+        error: null,
+      },
+      clip: null,
+    })
+  },
+  setAudioProgress: (progress) =>
+    set((s) => (s.audio ? { audio: { ...s.audio, progress } } : s)),
+  audioUploaded: (asset) =>
+    set((s) =>
+      s.audio
+        ? {
+            audio: { ...s.audio, status: "ready", progress: 1, asset },
+            clip: defaultClip(asset.durationMs),
+          }
+        : s
+    ),
+  audioFailed: (message) =>
+    set((s) => (s.audio ? { audio: { ...s.audio, status: "error", error: message } } : s)),
+  clearAudio: () => {
+    revoke(get().audio)
+    set({ audio: null, clip: null })
+  },
+
+  startLyricsUpload: (file) =>
+    set({ lyrics: { fileName: file.name, status: "uploading", asset: null, error: null } }),
+  lyricsUploaded: (asset) =>
+    set((s) => (s.lyrics ? { lyrics: { ...s.lyrics, status: "ready", asset } } : s)),
+  lyricsFailed: (message) =>
+    set((s) => (s.lyrics ? { lyrics: { ...s.lyrics, status: "error", error: message } } : s)),
+  clearLyrics: () => set({ lyrics: null }),
+
+  setClip: (clip) => set({ clip }),
+  setOffsetMs: (offsetMs) => set({ offsetMs }),
+  setOutput: (preset, tier) => set({ output: resolveOutput(preset, tier) }),
+}))

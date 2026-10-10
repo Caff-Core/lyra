@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "fps": 30,
+  "defaultPreset": "desktop",
+  "defaultTier": "1080p",
+  "presets": [
+    {
+      "id": "desktop",
+      "label": "Desktop",
+      "aspect": "16:9",
+      "useCase": "YouTube, desktop players",
+      "tiers": { "1080p": [1920, 1080], "720p": [1280, 720] }
+    },
+    {
+      "id": "mobile",
+      "label": "Mobile",
+      "aspect": "9:16",
+      "useCase": "Reels, TikTok, Shorts, Stories",
+      "tiers": { "1080p": [1080, 1920], "720p": [720, 1280] }
+    },
+    {
+      "id": "square",
+      "label": "Square",
+      "aspect": "1:1",
+      "useCase": "Feed posts",
+      "tiers": { "1080p": [1080, 1080], "720p": [720, 720] }
+    },
+    {
+      "id": "portrait",
+      "label": "Portrait",
+      "aspect": "4:5",
+      "useCase": "Instagram and Facebook feed",
+      "tiers": { "1080p": [1080, 1350], "720p": [720, 900] }
+    }
+  ]
+}
