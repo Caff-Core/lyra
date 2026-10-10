@@ -34,6 +34,8 @@ interface EditorState {
   clip: Clip | null
   offsetMs: number
   output: OutputSettings
+  /** Latest export job; kept here so closing the dialog doesn't lose it. */
+  renderJobId: string | null
 
   startAudioUpload: (file: File) => void
   setAudioProgress: (progress: number) => void
@@ -49,6 +51,7 @@ interface EditorState {
   setClip: (clip: Clip) => void
   setOffsetMs: (offsetMs: number) => void
   setOutput: (preset: PresetId, tier: Tier) => void
+  setRenderJobId: (jobId: string | null) => void
 }
 
 function revoke(slot: AudioSlot | null) {
@@ -61,6 +64,7 @@ export const useEditorStore = create<EditorState>()((set, get) => ({
   clip: null,
   offsetMs: 0,
   output: DEFAULT_OUTPUT,
+  renderJobId: null,
 
   startAudioUpload: (file) => {
     revoke(get().audio)
@@ -105,4 +109,5 @@ export const useEditorStore = create<EditorState>()((set, get) => ({
   setClip: (clip) => set({ clip }),
   setOffsetMs: (offsetMs) => set({ offsetMs }),
   setOutput: (preset, tier) => set({ output: resolveOutput(preset, tier) }),
+  setRenderJobId: (renderJobId) => set({ renderJobId }),
 }))

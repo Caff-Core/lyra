@@ -18,3 +18,4 @@ Immutable, numbered records. To change a decision, add a new ADR and mark the ol
 | [0012](0012-lrc-parsing-rules.md) | LRC parsing: lenient on noise, strict on corrupt timing | Accepted |
 | [0013](0013-asset-uploads.md) | Asset upload validation and handling | Accepted |
 | [0014](0014-frontend-architecture.md) | Frontend architecture: file-based routing, split stores, audio clock | Accepted |
+| [0015](0015-export-pipeline.md) | Export pipeline details | Accepted |

@@ -51,7 +51,27 @@ const errorEnvelopeSchema = z.object({
   }),
 })
 
+export const renderJobSchema = z.object({
+  jobId: z.string(),
+  status: z.enum(["queued", "processing", "completed", "failed", "cancelled"]),
+  progress: z.number().int().min(0).max(100),
+  downloadUrl: z.string().nullable(),
+  error: z.object({ code: z.string(), message: z.string() }).nullable(),
+  createdAt: z.string(),
+})
+
 export type LyricEvent = z.infer<typeof lyricEventSchema>
+export type RenderJob = z.infer<typeof renderJobSchema>
+export type RenderStatus = RenderJob["status"]
+
+/** Body of POST /api/v1/renders: the project (docs/glossary). */
+export interface RenderRequest {
+  audioId: string
+  lyricsId: string
+  clip: { startMs: number; endMs: number }
+  offsetMs: number
+  output: { preset: string; tier: string; width: number; height: number; fps: number }
+}
 export type AudioAsset = z.infer<typeof audioAssetSchema>
 export type LyricsAsset = z.infer<typeof lyricsAssetSchema>
 
@@ -128,4 +148,25 @@ export function getLyrics(lyricsId: string, audioId: string | null): Promise<Lyr
       params: audioId ? { audioId } : undefined,
     })
   )
+}
+
+export function createRender(body: RenderRequest): Promise<RenderJob> {
+  return request(renderJobSchema, () => api.post("/api/v1/renders", body))
+}
+
+export function getRender(jobId: string): Promise<RenderJob> {
+  return request(renderJobSchema, () => api.get(`/api/v1/renders/${encodeURIComponent(jobId)}`))
+}
+
+export async function cancelRender(jobId: string): Promise<void> {
+  try {
+    await api.delete(`/api/v1/renders/${encodeURIComponent(jobId)}`)
+  } catch (error) {
+    throw toApiError(error)
+  }
+}
+
+/** Server-relative paths (e.g. downloadUrl) -> absolute URL on the API origin. */
+export function apiUrl(path: string): string {
+  return new URL(path, api.defaults.baseURL).toString()
 }

@@ -1,5 +1,6 @@
 import { AudioEngine } from "@/components/editor/AudioEngine"
 import { ClipRangeSelector } from "@/components/editor/ClipRangeSelector"
+import { ExportDialog } from "@/components/editor/ExportDialog"
 import { LyricList } from "@/components/editor/LyricList"
 import { OffsetNudge } from "@/components/editor/OffsetNudge"
 import { OutputPresetPicker } from "@/components/editor/OutputPresetPicker"
@@ -44,7 +45,12 @@ export function EditorPage() {
 
       <Card size="sm" className="lg:col-start-2 lg:row-start-2">
         <CardContent className="flex flex-col gap-4">
-          <TransportBar durationMs={durationMs} />
+          <div className="flex items-center gap-3">
+            <div className="min-w-0 flex-1">
+              <TransportBar durationMs={durationMs} />
+            </div>
+            <ExportDialog />
+          </div>
           {durationMs !== null ? (
             <ClipRangeSelector durationMs={durationMs} />
           ) : (

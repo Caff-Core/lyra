@@ -63,10 +63,51 @@ Re-parses the stored LRC and returns the same shape as the upload response. With
 |---|---|---|
 | 404 | `asset_not_found` | Unknown, malformed or expired lyrics or audio ID |
 
+## `POST /api/v1/renders`
+
+Queues an MP4 export. Body (the project):
+
+```json
+{
+  "audioId": "aud_…", "lyricsId": "lrc_…",
+  "clip": { "startMs": 6000, "endMs": 15000 },
+  "offsetMs": 0,
+  "output": { "preset": "mobile", "tier": "1080p", "width": 1080, "height": 1920, "fps": 30 }
+}
+```
+
+→ `202`, with a job (same shape as GET below).
+
+| Status | `code` | When |
+|---|---|---|
+| 404 | `asset_not_found` | Audio or lyrics unknown or expired |
+| 422 | `invalid_clip` | Ends after the audio, shorter than 500 ms, or longer than `LYRA_MAX_CLIP_DURATION_S` |
+| 422 | `invalid_output` | width/height/fps don't match the preset and tier in `shared/output-presets.json` |
+| 422 | `validation_error` | Schema violations (negative start, `offsetMs` outside ±5000, unknown preset) |
+| 503 | `ffmpeg_unavailable` | ffmpeg or ffprobe missing |
+
+## `GET /api/v1/renders/{jobId}`
+
+```json
+{ "jobId": "job_…", "status": "processing", "progress": 42, "downloadUrl": null, "error": null, "createdAt": "…" }
+```
+
+`status`: `queued` | `processing` | `completed` | `failed` | `cancelled`. `progress` is 0–100 and reaches 100 only when completed. `downloadUrl` is set only when completed. `error` is `{code, message}` when failed (`ffmpeg_failed`, `output_invalid`, `internal_error`). Poll every 1–2 s. `404 render_not_found` for unknown or forgotten jobs.
+
+## `GET /api/v1/renders/{jobId}/download`
+
+The MP4 (`video/mp4`, attachment named `lyra-<song>-<start>-<end>.mp4`). `409 render_not_ready` unless completed.
+
+## `DELETE /api/v1/renders/{jobId}`
+
+`204`. A queued or processing job is cancelled (GET then shows `cancelled`); a finished job is forgotten (GET then 404). Files are deleted either way.
+
+Pipeline details: [`docs/rendering/`](../rendering/README.md).
+
 ## Not provided (by design)
 
 - **Audio download or streaming:** the browser plays the user's local `File` through an object URL; the server never sends audio back (ADR 0013).
 
 ## Changelog
 
-- 2026-10-10 — Health (step 3); asset uploads and lyrics fetch (step 5).
+- 2026-10-10 — Health (step 3); asset uploads and lyrics fetch (step 5); renders (step 7).

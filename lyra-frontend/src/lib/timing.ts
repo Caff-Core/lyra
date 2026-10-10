@@ -14,6 +14,8 @@ export interface Clip {
 
 /** Mirrors backend LYRA_MAX_CLIP_DURATION_S default; the render API re-validates. */
 export const MAX_CLIP_MS = 300_000
+/** Mirrors backend MIN_CLIP_MS (app/models/render.py). */
+export const MIN_CLIP_MS = 500
 export const OFFSET_LIMIT_MS = 5_000
 
 /**
@@ -54,6 +56,7 @@ export type ClipError =
   | "start-negative"
   | "end-before-start"
   | "end-after-duration"
+  | "too-short"
   | "too-long"
 
 export function validateClip(
@@ -64,6 +67,7 @@ export function validateClip(
   if (clip.startMs < 0) return "start-negative"
   if (clip.endMs <= clip.startMs) return "end-before-start"
   if (clip.endMs > durationMs) return "end-after-duration"
+  if (clip.endMs - clip.startMs < MIN_CLIP_MS) return "too-short"
   if (clip.endMs - clip.startMs > maxClipMs) return "too-long"
   return null
 }
@@ -72,6 +76,7 @@ export const CLIP_ERROR_MESSAGES: Record<ClipError, string> = {
   "start-negative": "Start can't be before 0:00.",
   "end-before-start": "End must be after start.",
   "end-after-duration": "End can't be past the end of the song.",
+  "too-short": `Clips must be at least ${MIN_CLIP_MS / 1000} s long.`,
   "too-long": `Clips can be at most ${MAX_CLIP_MS / 60_000} minutes long.`,
 }
 

@@ -11,6 +11,7 @@ Every document lives in its own folder under `docs/`. Start here.
 | [`api/`](api/) | Endpoint reference: requests, responses, error codes | Living document; changelog at the bottom |
 | [`frontend/`](frontend/) | Frontend structure, adding pages, state/clock rules, keyboard, testing | Living document; changelog at the bottom |
 | [`lrc-parsing/`](lrc-parsing/) | Exact LRC parser behaviour: formats, offset sign, breaks, ties, end times | Living document; changelog at the bottom |
+| [`rendering/`](rendering/) | Export pipeline: timing, layout, ffmpeg command, verification, job lifecycle | Living document; changelog at the bottom |
 | [`known-issues/`](known-issues/) | Deferred fixes and accepted risks, with the trigger for fixing each | Living document; changelog at the bottom |
 | [`setup/`](setup/) | Prerequisites, environment variables, run commands | Living document; kept current with the code |
 | `animation-contract/` *(planned, step 8)* | Effect formulas, easing, timing and text-layout rules shared by preview and export | `vN.md`; a breaking formula change = new version + regenerated golden vectors |

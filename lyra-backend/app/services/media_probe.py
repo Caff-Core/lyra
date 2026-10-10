@@ -79,3 +79,42 @@ def _int_or_none(value: object) -> int | None:
         return int(value)  # type: ignore[arg-type]
     except (TypeError, ValueError):
         return None
+
+
+@dataclass(frozen=True)
+class OutputProbe:
+    video_codec: str | None
+    audio_codec: str | None
+    width: int | None
+    height: int | None
+    duration_s: float
+    frame_rate: str | None
+
+
+def probe_output(path: Path, ffprobe_path: str) -> OutputProbe:
+    """Inspect a rendered MP4."""
+    binary = shutil.which(ffprobe_path)
+    if binary is None:
+        raise FfprobeUnavailableError
+    try:
+        result = subprocess.run(
+            [binary, "-v", "error", "-print_format", "json", "-show_format", "-show_streams", "--", str(path)],
+            capture_output=True,
+            text=True,
+            timeout=PROBE_TIMEOUT_S,
+            check=True,
+        )
+        data = json.loads(result.stdout)
+        streams = data.get("streams", [])
+        video = next((s for s in streams if s.get("codec_type") == "video"), {})
+        audio = next((s for s in streams if s.get("codec_type") == "audio"), {})
+        return OutputProbe(
+            video_codec=video.get("codec_name"),
+            audio_codec=audio.get("codec_name"),
+            width=_int_or_none(video.get("width")),
+            height=_int_or_none(video.get("height")),
+            duration_s=float(data["format"]["duration"]),
+            frame_rate=video.get("r_frame_rate"),
+        )
+    except (subprocess.SubprocessError, json.JSONDecodeError, KeyError, TypeError, ValueError) as exc:
+        raise InvalidMediaError("The rendered file could not be inspected") from exc

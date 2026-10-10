@@ -71,6 +71,7 @@ describe("validateClip", () => {
     [{ startMs: 10, endMs: 10 }, "end-before-start"],
     [{ startMs: 20, endMs: 10 }, "end-before-start"],
     [{ startMs: 0, endMs: 1001 }, "end-after-duration"],
+    [{ startMs: 0, endMs: 499 }, "too-short"],
   ])("%o -> %s", (clip, error) => {
     expect(validateClip(clip, 1000)).toBe(error)
   })

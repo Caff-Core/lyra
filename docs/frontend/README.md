@@ -18,9 +18,10 @@ src/
 │   ├── AppHeader.tsx       # Brand, main nav, theme toggle
 │   ├── editor/             # Editor feature components
 │   └── ui/                 # shadcn components (owned code — edit freely)
-├── hooks/                  # useLyrics, useAudioUpload/useLyricsUpload, useTransportShortcuts
+├── hooks/                  # useLyrics, useAudioUpload/useLyricsUpload, useRender*, useTransportShortcuts
 ├── lib/
-│   ├── api.ts              # axios client, zod response schemas, ApiError
+│   ├── api.ts              # axios client, zod response schemas, ApiError, render endpoints
+│   ├── project.ts          # buildRenderRequest(): project → POST /renders body, or why it's blocked
 │   ├── presets.ts          # Output presets, loaded from shared/output-presets.json
 │   ├── timing.ts           # Pure time math: active event lookup, clip validation, m:ss.xx format/parse
 │   └── query-client.ts
@@ -47,6 +48,14 @@ Keep test files **out of** `src/routes/` (put route tests next to `router.tsx`).
 - **Server state** (lyrics) goes through TanStack Query: `["lyrics", lyricsId, audioId]`. When the audio is ready, lyrics are re-fetched with `audioId` so the final event ends at the audio end.
 - Audio plays from a local object URL of the user's file (ADR 0013). It's revoked when replaced or removed.
 
+## Export
+
+`ExportDialog` holds the trigger button and the dialog.
+- `buildRenderRequest()` turns the project into the API body, or returns the reason it's blocked (no audio, no lyrics, or a clip error); the button is disabled with that reason as its title.
+- `useRenderJob()` polls `GET /renders/{id}` every 1 s while the job is `queued`/`processing`.
+- The job ID lives in `editorStore.renderJobId`, so the dialog can be closed mid-render; the trigger then reads "Exporting N%".
+- The download is a plain `<a download>` to the API's absolute URL (`apiUrl()`).
+
 ## Timing conventions
 
 - All times are integer ms in **source time**.
@@ -72,3 +81,4 @@ Keep test files **out of** `src/routes/` (put route tests next to `router.tsx`).
 ## Changelog
 
 - 2026-10-10 — Initial editor (step 6): routing, stores, upload, playback, lyric list, clip range, nudge, video-size picker.
+- 2026-10-10 — Export dialog (step 7).
