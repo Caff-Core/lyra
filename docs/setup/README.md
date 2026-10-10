@@ -24,7 +24,7 @@ All variables are documented inline in [`.env.example`](../../.env.example).
 ## Run
 
 ```bash
-# Backend — http://localhost:8000 (OpenAPI docs at /docs)
+# Backend — http://localhost:8000 (OpenAPI docs at /docs; health at /api/v1/health)
 cd lyra-backend
 uv sync
 uv run fastapi dev app/main.py

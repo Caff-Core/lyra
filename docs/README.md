@@ -8,6 +8,7 @@ Every document lives in its own folder under `docs/`. Start here.
 | [`decisions/`](decisions/) | Architecture Decision Records (ADRs) | Numbered and immutable — supersede, don't rewrite |
 | [`plan/`](plan/) | Agreed implementation plan | `implementation-plan-vN.md`; new version when scope changes |
 | [`glossary/`](glossary/) | Agreed project vocabulary | Living document; record changes in its changelog |
+| [`known-issues/`](known-issues/) | Deferred fixes and accepted risks, with the trigger for fixing each | Living document; changelog at the bottom |
 | [`setup/`](setup/) | Prerequisites, environment variables, run commands | Living document; kept current with the code |
 | `animation-contract/` *(planned, step 8)* | Effect formulas, easing, timing and text-layout rules shared by preview and export | `vN.md`; a breaking formula change = new version + regenerated golden vectors |
 

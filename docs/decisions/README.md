@@ -14,3 +14,4 @@ Immutable, numbered records. To change a decision, add a new ADR and mark the ol
 | [0008](0008-storage-and-retention.md) | Local storage layout and retention | Accepted |
 | [0009](0009-output-presets.md) | User-selectable output presets (video screen size) | Accepted |
 | [0010](0010-test-tooling.md) | Test tooling (httpx2, Vitest + jsdom) | Accepted |
+| [0011](0011-api-conventions.md) | API conventions: versioned routes, camelCase, error envelope, health | Accepted |
