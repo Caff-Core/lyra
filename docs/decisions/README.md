@@ -10,6 +10,7 @@ Immutable, numbered records. To change a decision, add a new ADR and mark the ol
 | [0004](0004-effect-model.md) | Effect model: motion layer plus fade layer | Accepted |
 | [0005](0005-render-job-execution.md) | Render jobs run as separate OS processes | Accepted |
 | [0006](0006-read-only-lyrics-with-offset.md) | Lyrics read-only; one global offset nudge | Accepted |
-| [0007](0007-dependencies.md) | Dependency choices | Accepted |
+| [0007](0007-dependencies.md) | Dependency choices | Accepted (amended by 0010) |
 | [0008](0008-storage-and-retention.md) | Local storage layout and retention | Accepted |
 | [0009](0009-output-presets.md) | User-selectable output presets (video screen size) | Accepted |
+| [0010](0010-test-tooling.md) | Test tooling (httpx2, Vitest + jsdom) | Accepted |

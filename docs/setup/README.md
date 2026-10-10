@@ -39,7 +39,7 @@ bun run dev
 
 ```bash
 cd lyra-backend && uv run pytest
-cd lyra-frontend && bun run test   # added in step 2
+cd lyra-frontend && bun run test        # or: bun run test:watch
 ```
 
-> Status (2026-10-10): run/test commands become functional after steps 2–3 of the implementation plan.
+Frontend also has `bun run lint`, `bun run typecheck` and `bun run build`.

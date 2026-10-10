@@ -1,6 +1,6 @@
 # 0007 — Dependency choices
 
-- **Status:** Accepted
+- **Status:** Accepted — amended by [0010](0010-test-tooling.md)
 - **Date:** 2026-10-10
 
 ## Context

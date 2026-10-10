@@ -1,7 +1,7 @@
 [project]
 name = "lyra-backend"
 version = "0.1.0"
-description = "Add your description here"
+description = "Lyra API: LRC parsing, media probing and lyric video rendering"
 readme = "README.md"
 authors = [
     { name = "caff-core", email = "mkay.py@gmail.com" }
@@ -9,10 +9,9 @@ authors = [
 requires-python = ">=3.12"
 dependencies = [
     "fastapi[standard]>=0.143.0",
-    "ffmpeg>=1.4",
-    "moviepy>=2.2.1",
     "numpy>=2.5.3",
     "pillow>=11.3.0",
+    "pydantic-settings>=2.15.0",
 ]
 
 # [project.scripts]
@@ -25,3 +24,12 @@ build-backend = "uv_build"
 [tool.uv.build-backend]
 module-name = "app"
 module-root = ""
+
+[dependency-groups]
+dev = [
+    "httpx2>=2.13.1",
+    "pytest>=9.1.1",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
