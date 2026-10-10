@@ -1,6 +1,6 @@
 # Rendering pipeline
 
-Living document. Describes how `POST /api/v1/renders` becomes an MP4. Decisions: [ADR 0005](../decisions/0005-render-job-execution.md) (process model), [ADR 0015](../decisions/0015-export-pipeline.md) (pipeline details). Effect formulas will live in `docs/animation-contract/` (step 8).
+Living document. Describes how `POST /api/v1/renders` becomes an MP4. Decisions: [ADR 0005](../decisions/0005-render-job-execution.md) (process model), [ADR 0015](../decisions/0015-export-pipeline.md) (pipeline details). Timing, layout and effect rules are specified in the [animation contract](../animation-contract/README.md); this page describes the machinery.
 
 ## Flow
 
@@ -15,23 +15,23 @@ worker       ─► for each frame: source time → active event → cached RGB 
 monitor loop ─► status "completed", progress 100, downloadUrl set
 ```
 
-## Timing (must match `lyra-frontend/src/lib/timing.ts`)
+## Timing (animation contract v1 §2)
 
 | Quantity | Formula |
 |---|---|
-| Frame count | `round((endMs - startMs) * fps / 1000)`, minimum 1 |
+| Frame count | `roundHalfUp((endMs - startMs) * fps / 1000)`, minimum 1 |
 | Video duration | `frames / fps` (also used for the audio `-t`, so the two streams match) |
 | Frame source time | `startMs + i * 1000 / fps` (lyric lookup always uses **source** time) |
 | Active event | Last event with `startMs ≤ t + offsetMs`, if `t + offsetMs < endMs`; otherwise none. Positive offset = lyrics earlier. |
 
 A clip starting partway through a line shows that line on frame 0. This is tested in `tests/test_renderer.py`.
 
-## Static text layout (step 7; becomes part of the animation contract in step 8)
+## Static text layout (animation contract v1 §3)
 
 | Rule | Value |
 |---|---|
 | Font | `shared/fonts/inter/Inter-SemiBold.ttf` (OFL) |
-| Base size | `round(0.063 × min(width, height))` — 68 px for every 1080p preset |
+| Base size | `roundHalfUp(68 × min(width, height) / 1080)` — 68 px at every 1080p preset, 45 px at 720p |
 | Horizontal margins | 8 % of the width on each side |
 | Wrapping | Greedy by words, measured with the font. Words wider than a line are split by character. |
 | Line height | 1.25 × font size; the block is centred vertically |
@@ -90,3 +90,4 @@ About 3.3 s wall time for a 14 s 1080×1920 clip on the dev machine (≈130 fps,
 ## Changelog
 
 - 2026-10-10 — Static export pipeline (step 7).
+- 2026-10-10 — Timing and layout now defined by the animation contract v1; frame count uses round-half-up (step 8).

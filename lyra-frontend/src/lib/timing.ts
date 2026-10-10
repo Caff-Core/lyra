@@ -1,4 +1,8 @@
-/** Pure timing helpers. All times are integer milliseconds in source (song) time. */
+/**
+ * Pure timing helpers. All times are milliseconds in source (song) time.
+ * Animation contract v1 §1-§2 (docs/animation-contract/v1.md); mirrored by
+ * lyra-backend/app/services/contract.py and checked by goldenVectors.test.ts.
+ */
 
 export interface TimedEvent {
   id: string
@@ -17,6 +21,19 @@ export const MAX_CLIP_MS = 300_000
 /** Mirrors backend MIN_CLIP_MS (app/models/render.py). */
 export const MIN_CLIP_MS = 500
 export const OFFSET_LIMIT_MS = 5_000
+
+/** The only rounding in the contract (Math.round agrees; Python's round() does not). */
+export function roundHalfUp(x: number): number {
+  return Math.floor(x + 0.5)
+}
+
+export function frameCount(clipStartMs: number, clipEndMs: number, fps: number): number {
+  return Math.max(1, roundHalfUp(((clipEndMs - clipStartMs) * fps) / 1000))
+}
+
+export function frameSourceTimeMs(clipStartMs: number, frame: number, fps: number): number {
+  return clipStartMs + (frame * 1000) / fps
+}
 
 /**
  * Index of the event visible at `timeMs`, or -1.

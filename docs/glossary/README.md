@@ -14,7 +14,9 @@ Agreed vocabulary. Use these terms exactly in code, API schemas and docs.
 | **Source time** | Time in the original song (ms). Used for lyric lookup and effect evaluation. |
 | **Local time** | `sourceTime - clip.startMs`. Used for export frame indexing. |
 | **Offset nudge** (`offsetMs`) | Project-level shift applied to all events, in addition to the LRC `[offset:]` tag. Positive = lyrics appear earlier. |
-| **Effect** | Two independent layers: **motion** (`none` \| `wave` \| `wobble`, with `intensity` and `speed`) and **fade** (`enterMs`, `exitMs`). They combine freely. |
+| **Effect** | Two independent layers: **motion** (`none` \| `wave` \| `wobble`, with `intensity` and `speed`) and **fade** (`enterMs`, `exitMs`). They combine freely. Wire format: `{motion, intensity, speed, enterMs, exitMs}` (contract v1 §4). |
+| **Animation contract** | Versioned spec (`docs/animation-contract/vN.md`) of timing, layout and effect math that preview and export must both implement. |
+| **Display time** | `u = sourceTime + offsetMs`; what lyric lookup and effects evaluate against. |
 | **Output preset** | A named video size (e.g. Desktop 16:9, Mobile 9:16) and resolution tier. See ADR 0009. |
 | **Preview** | Canvas 2D rendering in the browser, driven by the audio clock. Must match export timing and math; small font rasterization differences are acceptable. |
 | **Export** / **Render job** | Server-side generation of the final MP4. States: `queued`, `processing`, `completed`, `failed`, `cancelled`. |
@@ -23,3 +25,4 @@ Agreed vocabulary. Use these terms exactly in code, API schemas and docs.
 ## Changelog
 
 - 2026-10-10 — Initial glossary from the architect session.
+- 2026-10-10 — Added animation contract and display time; effect wire format (step 8).

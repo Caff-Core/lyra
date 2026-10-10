@@ -1,6 +1,6 @@
 # 0004 — Effect model: motion layer plus fade layer
 
-- **Status:** Accepted
+- **Status:** Accepted — field names and formulas fixed in [contract v1](../animation-contract/v1.md) (ADR 0016)
 - **Date:** 2026-10-10
 
 ## Context

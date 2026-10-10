@@ -19,3 +19,4 @@ Immutable, numbered records. To change a decision, add a new ADR and mark the ol
 | [0013](0013-asset-uploads.md) | Asset upload validation and handling | Accepted |
 | [0014](0014-frontend-architecture.md) | Frontend architecture: file-based routing, split stores, audio clock | Accepted |
 | [0015](0015-export-pipeline.md) | Export pipeline details | Accepted |
+| [0016](0016-animation-contract-v1.md) | Animation contract v1 and an independent reference implementation | Accepted |

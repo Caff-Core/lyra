@@ -6,8 +6,9 @@ from pathlib import Path
 
 from PIL import ImageFont
 
-# Fractions of the frame, chosen so 1080p desktop gets ~68 px text (spec §6 example).
-FONT_SIZE_RATIO = 0.063  # of the shorter side
+from app.services.contract import DEFAULT_FONT_SIZE, font_size_px
+
+# Layout rules: docs/animation-contract/v1.md §3.
 MARGIN_X_RATIO = 0.08  # each side, of the width
 MAX_TEXT_HEIGHT_RATIO = 0.8  # of the height
 LINE_HEIGHT = 1.25  # x font size
@@ -25,10 +26,6 @@ class TextBlock:
 @lru_cache(maxsize=32)
 def load_font(path: Path, size: int) -> ImageFont.FreeTypeFont:
     return ImageFont.truetype(str(path), size)
-
-
-def base_font_size(width: int, height: int) -> int:
-    return max(8, round(min(width, height) * FONT_SIZE_RATIO))
 
 
 def wrap(text: str, font: ImageFont.FreeTypeFont, max_width: float) -> list[str]:
@@ -55,11 +52,13 @@ def wrap(text: str, font: ImageFont.FreeTypeFont, max_width: float) -> list[str]
     return lines
 
 
-def layout_text(text: str, width: int, height: int, font_path: Path) -> TextBlock:
+def layout_text(
+    text: str, width: int, height: int, font_path: Path, font_size: float = DEFAULT_FONT_SIZE
+) -> TextBlock:
     """Wrap within the side margins; shrink the font until the block fits vertically."""
     max_width = width * (1 - 2 * MARGIN_X_RATIO)
     max_height = height * MAX_TEXT_HEIGHT_RATIO
-    base = base_font_size(width, height)
+    base = font_size_px(font_size, width, height)
     size = base
     while True:
         font = load_font(font_path, size)

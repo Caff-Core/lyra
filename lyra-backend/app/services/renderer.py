@@ -9,8 +9,6 @@ import math
 import os
 import subprocess
 import time
-from bisect import bisect_right
-from collections.abc import Sequence
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -18,6 +16,7 @@ from PIL import Image, ImageDraw
 from pydantic import BaseModel
 
 from app.models.lyrics import LyricEvent
+from app.services.contract import find_active_index, frame_count, frame_source_time_ms
 from app.services.media_probe import InvalidMediaError, probe_output
 from app.services.text_layout import layout_text, load_font
 
@@ -64,27 +63,6 @@ class RenderFailure(Exception):
         super().__init__(message)
         self.code = code
         self.message = message
-
-
-# ---- Timing (must match lyra-frontend/src/lib/timing.ts) ----
-
-
-def frame_count(clip_start_ms: int, clip_end_ms: int, fps: int) -> int:
-    return max(1, round((clip_end_ms - clip_start_ms) * fps / 1000))
-
-
-def frame_source_time_ms(clip_start_ms: int, frame_index: int, fps: int) -> float:
-    """Source (song) time of a frame: lyric lookup uses source time (spec §4.3)."""
-    return clip_start_ms + frame_index * 1000 / fps
-
-
-def find_active_index(starts: Sequence[int], events: Sequence[LyricEvent], time_ms: float, offset_ms: int) -> int:
-    """Active when start <= t + offset < end; positive offset = lyrics earlier."""
-    t = time_ms + offset_ms
-    index = bisect_right(starts, t) - 1
-    if index < 0 or t >= events[index].end_ms:
-        return -1
-    return index
 
 
 # ---- Drawing ----

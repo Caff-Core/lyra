@@ -7,16 +7,9 @@ from PIL import Image
 from app.core.shared import DEFAULT_FONT_PATH, load_output_presets
 from app.models.lyrics import LyricEvent
 from app.services.media_probe import probe_output
-from app.services.renderer import (
-    FrameRenderer,
-    RenderSpec,
-    RenderStyle,
-    find_active_index,
-    frame_count,
-    frame_source_time_ms,
-    render,
-)
-from app.services.text_layout import MARGIN_X_RATIO, base_font_size, layout_text
+from app.services.contract import DEFAULT_FONT_SIZE, find_active_index, font_size_px, frame_count, frame_source_time_ms
+from app.services.renderer import FrameRenderer, RenderSpec, RenderStyle, render
+from app.services.text_layout import MARGIN_X_RATIO, layout_text
 from tests.conftest import FIXTURES, requires_ffmpeg
 
 EVENTS = [
@@ -47,7 +40,6 @@ def make_spec(**overrides) -> RenderSpec:
 
 
 class TestTiming:
-    # Same table as lyra-frontend/src/lib/timing.test.ts — keep in sync until golden vectors (step 8).
     @pytest.mark.parametrize(
         ("time_ms", "expected"),
         [(0, -1), (999, -1), (1000, 0), (2999, 0), (3000, 1), (5000, 2), (7999, 2), (8000, -1)],
@@ -69,9 +61,9 @@ class TestTiming:
 
 
 class TestLayout:
-    def test_base_font_size_uses_shorter_side(self) -> None:
-        assert base_font_size(1920, 1080) == 68
-        assert base_font_size(1080, 1920) == 68
+    def test_default_font_size_uses_shorter_side(self) -> None:
+        assert font_size_px(DEFAULT_FONT_SIZE, 1920, 1080) == 68
+        assert font_size_px(DEFAULT_FONT_SIZE, 1080, 1920) == 68
 
     @pytest.mark.parametrize("preset", ["desktop", "mobile", "square", "portrait"])
     def test_long_lines_wrap_within_margins(self, preset: str) -> None:
@@ -95,7 +87,7 @@ class TestLayout:
     def test_shrinks_to_fit_height(self) -> None:
         text = " ".join(["word"] * 400)
         block = layout_text(text, 640, 360, DEFAULT_FONT_PATH)
-        assert block.font_size < base_font_size(640, 360)
+        assert block.font_size < font_size_px(DEFAULT_FONT_SIZE, 640, 360)
 
 
 class TestFrames:

@@ -1,0 +1,4651 @@
+{
+  "contractVersion": 1,
+  "generatedBy": "shared/tools/golden_vectors.py",
+  "tolerance": {
+    "ms": 1e-06,
+    "px": 1e-06,
+    "rad": 1e-09,
+    "opacity": 1e-09
+  },
+  "activeEvent": [
+    {
+      "events": [
+        {
+          "id": "evt_0",
+          "startMs": 1000,
+          "endMs": 3000,
+          "text": "One"
+        },
+        {
+          "id": "evt_1",
+          "startMs": 3000,
+          "endMs": 5000,
+          "text": ""
+        },
+        {
+          "id": "evt_2",
+          "startMs": 5000,
+          "endMs": 5000,
+          "text": "Tied"
+        },
+        {
+          "id": "evt_3",
+          "startMs": 5000,
+          "endMs": 8000,
+          "text": "Two"
+        }
+      ],
+      "cases": [
+        {
+          "timeMs": 0,
+          "offsetMs": 0,
+          "expected": -1
+        },
+        {
+          "timeMs": 0,
+          "offsetMs": 500,
+          "expected": -1
+        },
+        {
+          "timeMs": 0,
+          "offsetMs": -500,
+          "expected": -1
+        },
+        {
+          "timeMs": 0,
+          "offsetMs": 5000,
+          "expected": 3
+        },
+        {
+          "timeMs": 999,
+          "offsetMs": 0,
+          "expected": -1
+        },
+        {
+          "timeMs": 999,
+          "offsetMs": 500,
+          "expected": 0
+        },
+        {
+          "timeMs": 999,
+          "offsetMs": -500,
+          "expected": -1
+        },
+        {
+          "timeMs": 999,
+          "offsetMs": 5000,
+          "expected": 3
+        },
+        {
+          "timeMs": 1000,
+          "offsetMs": 0,
+          "expected": 0
+        },
+        {
+          "timeMs": 1000,
+          "offsetMs": 500,
+          "expected": 0
+        },
+        {
+          "timeMs": 1000,
+          "offsetMs": -500,
+          "expected": -1
+        },
+        {
+          "timeMs": 1000,
+          "offsetMs": 5000,
+          "expected": 3
+        },
+        {
+          "timeMs": 1000.5,
+          "offsetMs": 0,
+          "expected": 0
+        },
+        {
+          "timeMs": 1000.5,
+          "offsetMs": 500,
+          "expected": 0
+        },
+        {
+          "timeMs": 1000.5,
+          "offsetMs": -500,
+          "expected": -1
+        },
+        {
+          "timeMs": 1000.5,
+          "offsetMs": 5000,
+          "expected": 3
+        },
+        {
+          "timeMs": 2999.9,
+          "offsetMs": 0,
+          "expected": 0
+        },
+        {
+          "timeMs": 2999.9,
+          "offsetMs": 500,
+          "expected": 1
+        },
+        {
+          "timeMs": 2999.9,
+          "offsetMs": -500,
+          "expected": 0
+        },
+        {
+          "timeMs": 2999.9,
+          "offsetMs": 5000,
+          "expected": 3
+        },
+        {
+          "timeMs": 3000,
+          "offsetMs": 0,
+          "expected": 1
+        },
+        {
+          "timeMs": 3000,
+          "offsetMs": 500,
+          "expected": 1
+        },
+        {
+          "timeMs": 3000,
+          "offsetMs": -500,
+          "expected": 0
+        },
+        {
+          "timeMs": 3000,
+          "offsetMs": 5000,
+          "expected": -1
+        },
+        {
+          "timeMs": 4999,
+          "offsetMs": 0,
+          "expected": 1
+        },
+        {
+          "timeMs": 4999,
+          "offsetMs": 500,
+          "expected": 3
+        },
+        {
+          "timeMs": 4999,
+          "offsetMs": -500,
+          "expected": 1
+        },
+        {
+          "timeMs": 4999,
+          "offsetMs": 5000,
+          "expected": -1
+        },
+        {
+          "timeMs": 5000,
+          "offsetMs": 0,
+          "expected": 3
+        },
+        {
+          "timeMs": 5000,
+          "offsetMs": 500,
+          "expected": 3
+        },
+        {
+          "timeMs": 5000,
+          "offsetMs": -500,
+          "expected": 1
+        },
+        {
+          "timeMs": 5000,
+          "offsetMs": 5000,
+          "expected": -1
+        },
+        {
+          "timeMs": 7999,
+          "offsetMs": 0,
+          "expected": 3
+        },
+        {
+          "timeMs": 7999,
+          "offsetMs": 500,
+          "expected": -1
+        },
+        {
+          "timeMs": 7999,
+          "offsetMs": -500,
+          "expected": 3
+        },
+        {
+          "timeMs": 7999,
+          "offsetMs": 5000,
+          "expected": -1
+        },
+        {
+          "timeMs": 8000,
+          "offsetMs": 0,
+          "expected": -1
+        },
+        {
+          "timeMs": 8000,
+          "offsetMs": 500,
+          "expected": -1
+        },
+        {
+          "timeMs": 8000,
+          "offsetMs": -500,
+          "expected": 3
+        },
+        {
+          "timeMs": 8000,
+          "offsetMs": 5000,
+          "expected": -1
+        },
+        {
+          "timeMs": 20000,
+          "offsetMs": 0,
+          "expected": -1
+        },
+        {
+          "timeMs": 20000,
+          "offsetMs": 500,
+          "expected": -1
+        },
+        {
+          "timeMs": 20000,
+          "offsetMs": -500,
+          "expected": -1
+        },
+        {
+          "timeMs": 20000,
+          "offsetMs": 5000,
+          "expected": -1
+        }
+      ]
+    }
+  ],
+  "frameTiming": [
+    {
+      "clipStartMs": 0,
+      "clipEndMs": 2000,
+      "fps": 30,
+      "frameCount": 60,
+      "samples": [
+        {
+          "frame": 0,
+          "sourceTimeMs": 0.0
+        },
+        {
+          "frame": 1,
+          "sourceTimeMs": 33.333333333333336
+        },
+        {
+          "frame": 30,
+          "sourceTimeMs": 1000.0
+        },
+        {
+          "frame": 59,
+          "sourceTimeMs": 1966.6666666666667
+        }
+      ]
+    },
+    {
+      "clipStartMs": 30000,
+      "clipEndMs": 90000,
+      "fps": 30,
+      "frameCount": 1800,
+      "samples": [
+        {
+          "frame": 0,
+          "sourceTimeMs": 30000.0
+        },
+        {
+          "frame": 1,
+          "sourceTimeMs": 30033.333333333332
+        },
+        {
+          "frame": 900,
+          "sourceTimeMs": 60000.0
+        },
+        {
+          "frame": 1799,
+          "sourceTimeMs": 89966.66666666666
+        }
+      ]
+    },
+    {
+      "clipStartMs": 1000,
+      "clipEndMs": 1050,
+      "fps": 30,
+      "frameCount": 2,
+      "samples": [
+        {
+          "frame": 0,
+          "sourceTimeMs": 1000.0
+        },
+        {
+          "frame": 1,
+          "sourceTimeMs": 1033.3333333333333
+        }
+      ]
+    },
+    {
+      "clipStartMs": 0,
+      "clipEndMs": 1016,
+      "fps": 30,
+      "frameCount": 30,
+      "samples": [
+        {
+          "frame": 0,
+          "sourceTimeMs": 0.0
+        },
+        {
+          "frame": 1,
+          "sourceTimeMs": 33.333333333333336
+        },
+        {
+          "frame": 15,
+          "sourceTimeMs": 500.0
+        },
+        {
+          "frame": 29,
+          "sourceTimeMs": 966.6666666666666
+        }
+      ]
+    },
+    {
+      "clipStartMs": 0,
+      "clipEndMs": 1017,
+      "fps": 30,
+      "frameCount": 31,
+      "samples": [
+        {
+          "frame": 0,
+          "sourceTimeMs": 0.0
+        },
+        {
+          "frame": 1,
+          "sourceTimeMs": 33.333333333333336
+        },
+        {
+          "frame": 15,
+          "sourceTimeMs": 500.0
+        },
+        {
+          "frame": 30,
+          "sourceTimeMs": 1000.0
+        }
+      ]
+    },
+    {
+      "clipStartMs": 0,
+      "clipEndMs": 1001,
+      "fps": 24,
+      "frameCount": 24,
+      "samples": [
+        {
+          "frame": 0,
+          "sourceTimeMs": 0.0
+        },
+        {
+          "frame": 1,
+          "sourceTimeMs": 41.666666666666664
+        },
+        {
+          "frame": 12,
+          "sourceTimeMs": 500.0
+        },
+        {
+          "frame": 23,
+          "sourceTimeMs": 958.3333333333334
+        }
+      ]
+    },
+    {
+      "clipStartMs": 0,
+      "clipEndMs": 100,
+      "fps": 25,
+      "frameCount": 3,
+      "samples": [
+        {
+          "frame": 0,
+          "sourceTimeMs": 0.0
+        },
+        {
+          "frame": 1,
+          "sourceTimeMs": 40.0
+        },
+        {
+          "frame": 2,
+          "sourceTimeMs": 80.0
+        }
+      ]
+    },
+    {
+      "clipStartMs": 0,
+      "clipEndMs": 60,
+      "fps": 25,
+      "frameCount": 2,
+      "samples": [
+        {
+          "frame": 0,
+          "sourceTimeMs": 0.0
+        },
+        {
+          "frame": 1,
+          "sourceTimeMs": 40.0
+        }
+      ]
+    }
+  ],
+  "fontSize": [
+    {
+      "fontSize": 68,
+      "width": 1920,
+      "height": 1080,
+      "expectedPx": 68
+    },
+    {
+      "fontSize": 68,
+      "width": 1280,
+      "height": 720,
+      "expectedPx": 45
+    },
+    {
+      "fontSize": 68,
+      "width": 1080,
+      "height": 1920,
+      "expectedPx": 68
+    },
+    {
+      "fontSize": 68,
+      "width": 720,
+      "height": 1280,
+      "expectedPx": 45
+    },
+    {
+      "fontSize": 68,
+      "width": 1080,
+      "height": 1080,
+      "expectedPx": 68
+    },
+    {
+      "fontSize": 68,
+      "width": 720,
+      "height": 720,
+      "expectedPx": 45
+    },
+    {
+      "fontSize": 68,
+      "width": 1080,
+      "height": 1350,
+      "expectedPx": 68
+    },
+    {
+      "fontSize": 68,
+      "width": 720,
+      "height": 900,
+      "expectedPx": 45
+    },
+    {
+      "fontSize": 40,
+      "width": 1920,
+      "height": 1080,
+      "expectedPx": 40
+    },
+    {
+      "fontSize": 40,
+      "width": 1280,
+      "height": 720,
+      "expectedPx": 27
+    },
+    {
+      "fontSize": 40,
+      "width": 1080,
+      "height": 1920,
+      "expectedPx": 40
+    },
+    {
+      "fontSize": 40,
+      "width": 720,
+      "height": 1280,
+      "expectedPx": 27
+    },
+    {
+      "fontSize": 40,
+      "width": 1080,
+      "height": 1080,
+      "expectedPx": 40
+    },
+    {
+      "fontSize": 40,
+      "width": 720,
+      "height": 720,
+      "expectedPx": 27
+    },
+    {
+      "fontSize": 40,
+      "width": 1080,
+      "height": 1350,
+      "expectedPx": 40
+    },
+    {
+      "fontSize": 40,
+      "width": 720,
+      "height": 900,
+      "expectedPx": 27
+    },
+    {
+      "fontSize": 120,
+      "width": 1920,
+      "height": 1080,
+      "expectedPx": 120
+    },
+    {
+      "fontSize": 120,
+      "width": 1280,
+      "height": 720,
+      "expectedPx": 80
+    },
+    {
+      "fontSize": 120,
+      "width": 1080,
+      "height": 1920,
+      "expectedPx": 120
+    },
+    {
+      "fontSize": 120,
+      "width": 720,
+      "height": 1280,
+      "expectedPx": 80
+    },
+    {
+      "fontSize": 120,
+      "width": 1080,
+      "height": 1080,
+      "expectedPx": 120
+    },
+    {
+      "fontSize": 120,
+      "width": 720,
+      "height": 720,
+      "expectedPx": 80
+    },
+    {
+      "fontSize": 120,
+      "width": 1080,
+      "height": 1350,
+      "expectedPx": 120
+    },
+    {
+      "fontSize": 120,
+      "width": 720,
+      "height": 900,
+      "expectedPx": 80
+    },
+    {
+      "fontSize": 67.5,
+      "width": 1920,
+      "height": 1080,
+      "expectedPx": 68
+    },
+    {
+      "fontSize": 67.5,
+      "width": 1280,
+      "height": 720,
+      "expectedPx": 45
+    },
+    {
+      "fontSize": 67.5,
+      "width": 1080,
+      "height": 1920,
+      "expectedPx": 68
+    },
+    {
+      "fontSize": 67.5,
+      "width": 720,
+      "height": 1280,
+      "expectedPx": 45
+    },
+    {
+      "fontSize": 67.5,
+      "width": 1080,
+      "height": 1080,
+      "expectedPx": 68
+    },
+    {
+      "fontSize": 67.5,
+      "width": 720,
+      "height": 720,
+      "expectedPx": 45
+    },
+    {
+      "fontSize": 67.5,
+      "width": 1080,
+      "height": 1350,
+      "expectedPx": 68
+    },
+    {
+      "fontSize": 67.5,
+      "width": 720,
+      "height": 900,
+      "expectedPx": 45
+    },
+    {
+      "fontSize": 66.5,
+      "width": 1920,
+      "height": 1080,
+      "expectedPx": 67
+    },
+    {
+      "fontSize": 66.5,
+      "width": 1280,
+      "height": 720,
+      "expectedPx": 44
+    },
+    {
+      "fontSize": 66.5,
+      "width": 1080,
+      "height": 1920,
+      "expectedPx": 67
+    },
+    {
+      "fontSize": 66.5,
+      "width": 720,
+      "height": 1280,
+      "expectedPx": 44
+    },
+    {
+      "fontSize": 66.5,
+      "width": 1080,
+      "height": 1080,
+      "expectedPx": 67
+    },
+    {
+      "fontSize": 66.5,
+      "width": 720,
+      "height": 720,
+      "expectedPx": 44
+    },
+    {
+      "fontSize": 66.5,
+      "width": 1080,
+      "height": 1350,
+      "expectedPx": 67
+    },
+    {
+      "fontSize": 66.5,
+      "width": 720,
+      "height": 900,
+      "expectedPx": 44
+    }
+  ],
+  "effects": [
+    {
+      "name": "none-nofade",
+      "effect": {
+        "motion": "none",
+        "intensity": 0.35,
+        "speed": 1.0,
+        "enterMs": 0,
+        "exitMs": 0
+      },
+      "event": {
+        "startMs": 10000,
+        "endMs": 14000
+      },
+      "fontPx": 68,
+      "glyphCount": 6,
+      "cases": [
+        {
+          "timeMs": 9999,
+          "offsetMs": 0,
+          "expected": {
+            "opacity": 0.0,
+            "rotation": 0.0,
+            "dx": 0.0,
+            "dy": 0.0,
+            "glyphDy": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "timeMs": 9999,
+          "offsetMs": 250,
+          "expected": {
+            "opacity": 1.0,
+            "rotation": 0.0,
+            "dx": 0.0,
+            "dy": 0.0,
+            "glyphDy": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "timeMs": 10000,
+          "offsetMs": 0,
+          "expected": {
+            "opacity": 1.0,
+            "rotation": 0.0,
+            "dx": 0.0,
+            "dy": 0.0,
+            "glyphDy": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "timeMs": 10000,
+          "offsetMs": 250,
+          "expected": {
+            "opacity": 1.0,
+            "rotation": 0.0,
+            "dx": 0.0,
+            "dy": 0.0,
+            "glyphDy": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "timeMs": 10062.5,
+          "offsetMs": 0,
+          "expected": {
+            "opacity": 1.0,
+            "rotation": 0.0,
+            "dx": 0.0,
+            "dy": 0.0,
+            "glyphDy": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "timeMs": 10062.5,
+          "offsetMs": 250,
+          "expected": {
+            "opacity": 1.0,
+            "rotation": 0.0,
+            "dx": 0.0,
+            "dy": 0.0,
+            "glyphDy": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "timeMs": 10125,
+          "offsetMs": 0,
+          "expected": {
+            "opacity": 1.0,
+            "rotation": 0.0,
+            "dx": 0.0,
+            "dy": 0.0,
+            "glyphDy": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "timeMs": 10125,
+          "offsetMs": 250,
+          "expected": {
+            "opacity": 1.0,
+            "rotation": 0.0,
+            "dx": 0.0,
+            "dy": 0.0,
+            "glyphDy": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "timeMs": 10250,
+          "offsetMs": 0,
+          "expected": {
+            "opacity": 1.0,
+            "rotation": 0.0,
+            "dx": 0.0,
+            "dy": 0.0,
+            "glyphDy": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "timeMs": 10250,
+          "offsetMs": 250,
+          "expected": {
+            "opacity": 1.0,
+            "rotation": 0.0,
+            "dx": 0.0,
+            "dy": 0.0,
+            "glyphDy": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "timeMs": 10500,
+          "offsetMs": 0,
+          "expected": {
+            "opacity": 1.0,
+            "rotation": 0.0,
+            "dx": 0.0,
+            "dy": 0.0,
+            "glyphDy": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "timeMs": 10500,
+          "offsetMs": 250,
+          "expected": {
+            "opacity": 1.0,
+            "rotation": 0.0,
+            "dx": 0.0,
+            "dy": 0.0,
+            "glyphDy": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "timeMs": 11000,
+          "offsetMs": 0,
+          "expected": {
+            "opacity": 1.0,
+            "rotation": 0.0,
+            "dx": 0.0,
+            "dy": 0.0,
+            "glyphDy": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "timeMs": 11000,
+          "offsetMs": 250,
+          "expected": {
+            "opacity": 1.0,
+            "rotation": 0.0,
+            "dx": 0.0,
+            "dy": 0.0,
+            "glyphDy": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "timeMs": 11250,
+          "offsetMs": 0,
+          "expected": {
+            "opacity": 1.0,
+            "rotation": 0.0,
+            "dx": 0.0,
+            "dy": 0.0,
+            "glyphDy": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "timeMs": 11250,
+          "offsetMs": 250,
+          "expected": {
+            "opacity": 1.0,
+            "rotation": 0.0,
+            "dx": 0.0,
+            "dy": 0.0,
+            "glyphDy": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "timeMs": 12000,
+          "offsetMs": 0,
+          "expected": {
+            "opacity": 1.0,
+            "rotation": 0.0,
+            "dx": 0.0,
+            "dy": 0.0,
+            "glyphDy": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "timeMs": 12000,
+          "offsetMs": 250,
+          "expected": {
+            "opacity": 1.0,
+            "rotation": 0.0,
+            "dx": 0.0,
+            "dy": 0.0,
+            "glyphDy": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "timeMs": 13750,
+          "offsetMs": 0,
+          "expected": {
+            "opacity": 1.0,
+            "rotation": 0.0,
+            "dx": 0.0,
+            "dy": 0.0,
+            "glyphDy": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "timeMs": 13750,
+          "offsetMs": 250,
+          "expected": {
+            "opacity": 0.0,
+            "rotation": 0.0,
+            "dx": 0.0,
+            "dy": 0.0,
+            "glyphDy": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "timeMs": 13875,
+          "offsetMs": 0,
+          "expected": {
+            "opacity": 1.0,
+            "rotation": 0.0,
+            "dx": 0.0,
+            "dy": 0.0,
+            "glyphDy": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "timeMs": 13875,
+          "offsetMs": 250,
+          "expected": {
+            "opacity": 0.0,
+            "rotation": 0.0,
+            "dx": 0.0,
+            "dy": 0.0,
+            "glyphDy": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "timeMs": 13999,
+          "offsetMs": 0,
+          "expected": {
+            "opacity": 1.0,
+            "rotation": 0.0,
+            "dx": 0.0,
+            "dy": 0.0,
+            "glyphDy": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "timeMs": 13999,
+          "offsetMs": 250,
+          "expected": {
+            "opacity": 0.0,
+            "rotation": 0.0,
+            "dx": 0.0,
+            "dy": 0.0,
+            "glyphDy": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "timeMs": 14000,
+          "offsetMs": 0,
+          "expected": {
+            "opacity": 0.0,
+            "rotation": 0.0,
+            "dx": 0.0,
+            "dy": 0.0,
+            "glyphDy": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "timeMs": 14000,
+          "offsetMs": 250,
+          "expected": {
+            "opacity": 0.0,
+            "rotation": 0.0,
+            "dx": 0.0,
+            "dy": 0.0,
+            "glyphDy": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "fade-default",
+      "effect": {
+        "motion": "none",
+        "intensity": 0.35,
+        "speed": 1.0,
+        "enterMs": 250,
+        "exitMs": 250
+      },
+      "event": {
+        "startMs": 10000,
+        "endMs": 14000
+      },
+      "fontPx": 68,
+      "glyphCount": 6,
+      "cases": [
+        {
+          "timeMs": 9999,
+          "offsetMs": 0,
+          "expected": {
+            "opacity": 0.0,
+            "rotation": 0.0,
+            "dx": 0.0,
+            "dy": 0.0,
+            "glyphDy": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "timeMs": 9999,
+          "offsetMs": 250,
+          "expected": {
+            "opacity": 0.999952128,
+            "rotation": 0.0,
+            "dx": 0.0,
+            "dy": 0.0,
+            "glyphDy": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "timeMs": 10000,
+          "offsetMs": 0,
+          "expected": {
+            "opacity": 0.0,
+            "rotation": 0.0,
+            "dx": 0.0,
+            "dy": 0.0,
+            "glyphDy": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "timeMs": 10000,
+          "offsetMs": 250,
+          "expected": {
+            "opacity": 1.0,
+            "rotation": 0.0,
+            "dx": 0.0,
+            "dy": 0.0,
+            "glyphDy": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "timeMs": 10062.5,
+          "offsetMs": 0,
+          "expected": {
+            "opacity": 0.15625,
+            "rotation": 0.0,
+            "dx": 0.0,
+            "dy": 0.0,
+            "glyphDy": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "timeMs": 10062.5,
+          "offsetMs": 250,
+          "expected": {
+            "opacity": 1.0,
+            "rotation": 0.0,
+            "dx": 0.0,
+            "dy": 0.0,
+            "glyphDy": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "timeMs": 10125,
+          "offsetMs": 0,
+          "expected": {
+            "opacity": 0.5,
+            "rotation": 0.0,
+            "dx": 0.0,
+            "dy": 0.0,
+            "glyphDy": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "timeMs": 10125,
+          "offsetMs": 250,
+          "expected": {
+            "opacity": 1.0,
+            "rotation": 0.0,
+            "dx": 0.0,
+            "dy": 0.0,
+            "glyphDy": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "timeMs": 10250,
+          "offsetMs": 0,
+          "expected": {
+            "opacity": 1.0,
+            "rotation": 0.0,
+            "dx": 0.0,
+            "dy": 0.0,
+            "glyphDy": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "timeMs": 10250,
+          "offsetMs": 250,
+          "expected": {
+            "opacity": 1.0,
+            "rotation": 0.0,
+            "dx": 0.0,
+            "dy": 0.0,
+            "glyphDy": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "timeMs": 10500,
+          "offsetMs": 0,
+          "expected": {
+            "opacity": 1.0,
+            "rotation": 0.0,
+            "dx": 0.0,
+            "dy": 0.0,
+            "glyphDy": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "timeMs": 10500,
+          "offsetMs": 250,
+          "expected": {
+            "opacity": 1.0,
+            "rotation": 0.0,
+            "dx": 0.0,
+            "dy": 0.0,
+            "glyphDy": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "timeMs": 11000,
+          "offsetMs": 0,
+          "expected": {
+            "opacity": 1.0,
+            "rotation": 0.0,
+            "dx": 0.0,
+            "dy": 0.0,
+            "glyphDy": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "timeMs": 11000,
+          "offsetMs": 250,
+          "expected": {
+            "opacity": 1.0,
+            "rotation": 0.0,
+            "dx": 0.0,
+            "dy": 0.0,
+            "glyphDy": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "timeMs": 11250,
+          "offsetMs": 0,
+          "expected": {
+            "opacity": 1.0,
+            "rotation": 0.0,
+            "dx": 0.0,
+            "dy": 0.0,
+            "glyphDy": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "timeMs": 11250,
+          "offsetMs": 250,
+          "expected": {
+            "opacity": 1.0,
+            "rotation": 0.0,
+            "dx": 0.0,
+            "dy": 0.0,
+            "glyphDy": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "timeMs": 12000,
+          "offsetMs": 0,
+          "expected": {
+            "opacity": 1.0,
+            "rotation": 0.0,
+            "dx": 0.0,
+            "dy": 0.0,
+            "glyphDy": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "timeMs": 12000,
+          "offsetMs": 250,
+          "expected": {
+            "opacity": 1.0,
+            "rotation": 0.0,
+            "dx": 0.0,
+            "dy": 0.0,
+            "glyphDy": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "timeMs": 13750,
+          "offsetMs": 0,
+          "expected": {
+            "opacity": 1.0,
+            "rotation": 0.0,
+            "dx": 0.0,
+            "dy": 0.0,
+            "glyphDy": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "timeMs": 13750,
+          "offsetMs": 250,
+          "expected": {
+            "opacity": 0.0,
+            "rotation": 0.0,
+            "dx": 0.0,
+            "dy": 0.0,
+            "glyphDy": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "timeMs": 13875,
+          "offsetMs": 0,
+          "expected": {
+            "opacity": 0.5,
+            "rotation": 0.0,
+            "dx": 0.0,
+            "dy": 0.0,
+            "glyphDy": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "timeMs": 13875,
+          "offsetMs": 250,
+          "expected": {
+            "opacity": 0.0,
+            "rotation": 0.0,
+            "dx": 0.0,
+            "dy": 0.0,
+            "glyphDy": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "timeMs": 13999,
+          "offsetMs": 0,
+          "expected": {
+            "opacity": 4.7872e-05,
+            "rotation": 0.0,
+            "dx": 0.0,
+            "dy": 0.0,
+            "glyphDy": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "timeMs": 13999,
+          "offsetMs": 250,
+          "expected": {
+            "opacity": 0.0,
+            "rotation": 0.0,
+            "dx": 0.0,
+            "dy": 0.0,
+            "glyphDy": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "timeMs": 14000,
+          "offsetMs": 0,
+          "expected": {
+            "opacity": 0.0,
+            "rotation": 0.0,
+            "dx": 0.0,
+            "dy": 0.0,
+            "glyphDy": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "timeMs": 14000,
+          "offsetMs": 250,
+          "expected": {
+            "opacity": 0.0,
+            "rotation": 0.0,
+            "dx": 0.0,
+            "dy": 0.0,
+            "glyphDy": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "fade-long",
+      "effect": {
+        "motion": "none",
+        "intensity": 0.35,
+        "speed": 1.0,
+        "enterMs": 2000,
+        "exitMs": 2000
+      },
+      "event": {
+        "startMs": 10000,
+        "endMs": 14000
+      },
+      "fontPx": 68,
+      "glyphCount": 6,
+      "cases": [
+        {
+          "timeMs": 9999,
+          "offsetMs": 0,
+          "expected": {
+            "opacity": 0.0,
+            "rotation": 0.0,
+            "dx": 0.0,
+            "dy": 0.0,
+            "glyphDy": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "timeMs": 9999,
+          "offsetMs": 250,
+          "expected": {
+            "opacity": 0.04264118775,
+            "rotation": 0.0,
+            "dx": 0.0,
+            "dy": 0.0,
+            "glyphDy": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "timeMs": 10000,
+          "offsetMs": 0,
+          "expected": {
+            "opacity": 0.0,
+            "rotation": 0.0,
+            "dx": 0.0,
+            "dy": 0.0,
+            "glyphDy": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "timeMs": 10000,
+          "offsetMs": 250,
+          "expected": {
+            "opacity": 0.04296875,
+            "rotation": 0.0,
+            "dx": 0.0,
+            "dy": 0.0,
+            "glyphDy": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "timeMs": 10062.5,
+          "offsetMs": 0,
+          "expected": {
+            "opacity": 0.00286865234375,
+            "rotation": 0.0,
+            "dx": 0.0,
+            "dy": 0.0,
+            "glyphDy": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "timeMs": 10062.5,
+          "offsetMs": 250,
+          "expected": {
+            "opacity": 0.06561279296875,
+            "rotation": 0.0,
+            "dx": 0.0,
+            "dy": 0.0,
+            "glyphDy": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "timeMs": 10125,
+          "offsetMs": 0,
+          "expected": {
+            "opacity": 0.01123046875,
+            "rotation": 0.0,
+            "dx": 0.0,
+            "dy": 0.0,
+            "glyphDy": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "timeMs": 10125,
+          "offsetMs": 250,
+          "expected": {
+            "opacity": 0.09228515625,
+            "rotation": 0.0,
+            "dx": 0.0,
+            "dy": 0.0,
+            "glyphDy": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "timeMs": 10250,
+          "offsetMs": 0,
+          "expected": {
+            "opacity": 0.04296875,
+            "rotation": 0.0,
+            "dx": 0.0,
+            "dy": 0.0,
+            "glyphDy": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "timeMs": 10250,
+          "offsetMs": 250,
+          "expected": {
+            "opacity": 0.15625,
+            "rotation": 0.0,
+            "dx": 0.0,
+            "dy": 0.0,
+            "glyphDy": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "timeMs": 10500,
+          "offsetMs": 0,
+          "expected": {
+            "opacity": 0.15625,
+            "rotation": 0.0,
+            "dx": 0.0,
+            "dy": 0.0,
+            "glyphDy": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "timeMs": 10500,
+          "offsetMs": 250,
+          "expected": {
+            "opacity": 0.31640625,
+            "rotation": 0.0,
+            "dx": 0.0,
+            "dy": 0.0,
+            "glyphDy": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "timeMs": 11000,
+          "offsetMs": 0,
+          "expected": {
+            "opacity": 0.5,
+            "rotation": 0.0,
+            "dx": 0.0,
+            "dy": 0.0,
+            "glyphDy": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "timeMs": 11000,
+          "offsetMs": 250,
+          "expected": {
+            "opacity": 0.68359375,
+            "rotation": 0.0,
+            "dx": 0.0,
+            "dy": 0.0,
+            "glyphDy": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "timeMs": 11250,
+          "offsetMs": 0,
+          "expected": {
+            "opacity": 0.68359375,
+            "rotation": 0.0,
+            "dx": 0.0,
+            "dy": 0.0,
+            "glyphDy": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "timeMs": 11250,
+          "offsetMs": 250,
+          "expected": {
+            "opacity": 0.84375,
+            "rotation": 0.0,
+            "dx": 0.0,
+            "dy": 0.0,
+            "glyphDy": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "timeMs": 12000,
+          "offsetMs": 0,
+          "expected": {
+            "opacity": 1.0,
+            "rotation": 0.0,
+            "dx": 0.0,
+            "dy": 0.0,
+            "glyphDy": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "timeMs": 12000,
+          "offsetMs": 250,
+          "expected": {
+            "opacity": 0.95703125,
+            "rotation": 0.0,
+            "dx": 0.0,
+            "dy": 0.0,
+            "glyphDy": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "timeMs": 13750,
+          "offsetMs": 0,
+          "expected": {
+            "opacity": 0.04296875,
+            "rotation": 0.0,
+            "dx": 0.0,
+            "dy": 0.0,
+            "glyphDy": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "timeMs": 13750,
+          "offsetMs": 250,
+          "expected": {
+            "opacity": 0.0,
+            "rotation": 0.0,
+            "dx": 0.0,
+            "dy": 0.0,
+            "glyphDy": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "timeMs": 13875,
+          "offsetMs": 0,
+          "expected": {
+            "opacity": 0.01123046875,
+            "rotation": 0.0,
+            "dx": 0.0,
+            "dy": 0.0,
+            "glyphDy": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "timeMs": 13875,
+          "offsetMs": 250,
+          "expected": {
+            "opacity": 0.0,
+            "rotation": 0.0,
+            "dx": 0.0,
+            "dy": 0.0,
+            "glyphDy": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "timeMs": 13999,
+          "offsetMs": 0,
+          "expected": {
+            "opacity": 7.4975e-07,
+            "rotation": 0.0,
+            "dx": 0.0,
+            "dy": 0.0,
+            "glyphDy": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "timeMs": 13999,
+          "offsetMs": 250,
+          "expected": {
+            "opacity": 0.0,
+            "rotation": 0.0,
+            "dx": 0.0,
+            "dy": 0.0,
+            "glyphDy": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "timeMs": 14000,
+          "offsetMs": 0,
+          "expected": {
+            "opacity": 0.0,
+            "rotation": 0.0,
+            "dx": 0.0,
+            "dy": 0.0,
+            "glyphDy": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "timeMs": 14000,
+          "offsetMs": 250,
+          "expected": {
+            "opacity": 0.0,
+            "rotation": 0.0,
+            "dx": 0.0,
+            "dy": 0.0,
+            "glyphDy": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "wave-default",
+      "effect": {
+        "motion": "wave",
+        "intensity": 0.35,
+        "speed": 1.0,
+        "enterMs": 250,
+        "exitMs": 250
+      },
+      "event": {
+        "startMs": 10000,
+        "endMs": 14000
+      },
+      "fontPx": 68,
+      "glyphCount": 6,
+      "cases": [
+        {
+          "timeMs": 9999,
+          "offsetMs": 0,
+          "expected": {
+            "opacity": 0.0,
+            "rotation": 0.0,
+            "dx": 0.0,
+            "dy": 0.0,
+            "glyphDy": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "timeMs": 9999,
+          "offsetMs": 250,
+          "expected": {
+            "opacity": 0.999952128,
+            "rotation": 0.0,
+            "dx": 0.0,
+            "dy": 0.0,
+            "glyphDy": [
+              5.9498825520940155,
+              5.239436356108399,
+              3.2461934084163215,
+              0.4581690993908735,
+              -2.4420309843714265,
+              -4.744336714351565
+            ]
+          }
+        },
+        {
+          "timeMs": 10000,
+          "offsetMs": 0,
+          "expected": {
+            "opacity": 0.0,
+            "rotation": 0.0,
+            "dx": 0.0,
+            "dy": 0.0,
+            "glyphDy": [
+              0.0,
+              2.8525819546950077,
+              5.006752359606984,
+              5.935095170294123,
+              5.410319689612805,
+              3.5609092574185413
+            ]
+          }
+        },
+        {
+          "timeMs": 10000,
+          "offsetMs": 250,
+          "expected": {
+            "opacity": 1.0,
+            "rotation": 0.0,
+            "dx": 0.0,
+            "dy": 0.0,
+            "glyphDy": [
+              5.949999999999999,
+              5.221616243247717,
+              3.2147987199154313,
+              0.42088634992283264,
+              -2.4760736774554966,
+              -4.766804512504255
+            ]
+          }
+        },
+        {
+          "timeMs": 10062.5,
+          "offsetMs": 0,
+          "expected": {
+            "opacity": 0.15625,
+            "rotation": 0.0,
+            "dx": 0.0,
+            "dy": 0.0,
+            "glyphDy": [
+              2.276966422572284,
+              4.633668109213097,
+              5.855886237893616,
+              5.644379184365414,
+              4.050931251898569,
+              1.4656740678004279
+            ]
+          }
+        },
+        {
+          "timeMs": 10062.5,
+          "offsetMs": 250,
+          "expected": {
+            "opacity": 1.0,
+            "rotation": 0.0,
+            "dx": 0.0,
+            "dy": 0.0,
+            "glyphDy": [
+              5.497083218442156,
+              3.73250852023964,
+              1.0540855604969392,
+              -1.8824143069745334,
+              -4.3580335006045425,
+              -5.766654101554674
+            ]
+          }
+        },
+        {
+          "timeMs": 10125,
+          "offsetMs": 0,
+          "expected": {
+            "opacity": 0.5,
+            "rotation": 0.0,
+            "dx": 0.0,
+            "dy": 0.0,
+            "glyphDy": [
+              4.207285348059957,
+              5.709320298409502,
+              5.813514520201879,
+              4.494357634041791,
+              2.0748252528660176,
+              -0.85269671227179
+            ]
+          }
+        },
+        {
+          "timeMs": 10125,
+          "offsetMs": 250,
+          "expected": {
+            "opacity": 1.0,
+            "rotation": 0.0,
+            "dx": 0.0,
+            "dy": 0.0,
+            "glyphDy": [
+              4.2072853480599575,
+              1.6751602102990697,
+              -1.2671025701978116,
+              -3.899134449763212,
+              -5.576522228958606,
+              -5.888582878492997
+            ]
+          }
+        },
+        {
+          "timeMs": 10250,
+          "offsetMs": 0,
+          "expected": {
+            "opacity": 1.0,
+            "rotation": 0.0,
+            "dx": 0.0,
+            "dy": 0.0,
+            "glyphDy": [
+              5.949999999999999,
+              5.221616243247717,
+              3.2147987199154313,
+              0.42088634992283264,
+              -2.4760736774554966,
+              -4.766804512504255
+            ]
+          }
+        },
+        {
+          "timeMs": 10250,
+          "offsetMs": 250,
+          "expected": {
+            "opacity": 1.0,
+            "rotation": 0.0,
+            "dx": 0.0,
+            "dy": 0.0,
+            "glyphDy": [
+              7.286648454926751e-16,
+              -2.852581954695007,
+              -5.006752359606983,
+              -5.935095170294123,
+              -5.410319689612805,
+              -3.5609092574185413
+            ]
+          }
+        },
+        {
+          "timeMs": 10500,
+          "offsetMs": 0,
+          "expected": {
+            "opacity": 1.0,
+            "rotation": 0.0,
+            "dx": 0.0,
+            "dy": 0.0,
+            "glyphDy": [
+              7.286648454926751e-16,
+              -2.852581954695007,
+              -5.006752359606983,
+              -5.935095170294123,
+              -5.410319689612805,
+              -3.5609092574185413
+            ]
+          }
+        },
+        {
+          "timeMs": 10500,
+          "offsetMs": 250,
+          "expected": {
+            "opacity": 1.0,
+            "rotation": 0.0,
+            "dx": 0.0,
+            "dy": 0.0,
+            "glyphDy": [
+              -5.949999999999999,
+              -5.221616243247717,
+              -3.2147987199154318,
+              -0.4208863499228333,
+              2.476073677455496,
+              4.766804512504255
+            ]
+          }
+        },
+        {
+          "timeMs": 11000,
+          "offsetMs": 0,
+          "expected": {
+            "opacity": 1.0,
+            "rotation": 0.0,
+            "dx": 0.0,
+            "dy": 0.0,
+            "glyphDy": [
+              -1.4573296909853502e-15,
+              2.8525819546950064,
+              5.006752359606983,
+              5.935095170294123,
+              5.410319689612806,
+              3.5609092574185417
+            ]
+          }
+        },
+        {
+          "timeMs": 11000,
+          "offsetMs": 250,
+          "expected": {
+            "opacity": 1.0,
+            "rotation": 0.0,
+            "dx": 0.0,
+            "dy": 0.0,
+            "glyphDy": [
+              5.949999999999999,
+              5.221616243247718,
+              3.2147987199154326,
+              0.4208863499228341,
+              -2.4760736774554952,
+              -4.766804512504255
+            ]
+          }
+        },
+        {
+          "timeMs": 11250,
+          "offsetMs": 0,
+          "expected": {
+            "opacity": 1.0,
+            "rotation": 0.0,
+            "dx": 0.0,
+            "dy": 0.0,
+            "glyphDy": [
+              5.949999999999999,
+              5.221616243247718,
+              3.2147987199154326,
+              0.4208863499228341,
+              -2.4760736774554952,
+              -4.766804512504255
+            ]
+          }
+        },
+        {
+          "timeMs": 11250,
+          "offsetMs": 250,
+          "expected": {
+            "opacity": 1.0,
+            "rotation": 0.0,
+            "dx": 0.0,
+            "dy": 0.0,
+            "glyphDy": [
+              2.185994536478025e-15,
+              -2.8525819546950055,
+              -5.006752359606982,
+              -5.935095170294123,
+              -5.410319689612806,
+              -3.5609092574185426
+            ]
+          }
+        },
+        {
+          "timeMs": 12000,
+          "offsetMs": 0,
+          "expected": {
+            "opacity": 1.0,
+            "rotation": 0.0,
+            "dx": 0.0,
+            "dy": 0.0,
+            "glyphDy": [
+              -2.9146593819707004e-15,
+              2.852581954695005,
+              5.006752359606982,
+              5.935095170294123,
+              5.410319689612807,
+              3.560909257418543
+            ]
+          }
+        },
+        {
+          "timeMs": 12000,
+          "offsetMs": 250,
+          "expected": {
+            "opacity": 1.0,
+            "rotation": 0.0,
+            "dx": 0.0,
+            "dy": 0.0,
+            "glyphDy": [
+              5.949999999999999,
+              5.221616243247719,
+              3.214798719915434,
+              0.4208863499228355,
+              -2.4760736774555037,
+              -4.76680451250426
+            ]
+          }
+        },
+        {
+          "timeMs": 13750,
+          "offsetMs": 0,
+          "expected": {
+            "opacity": 1.0,
+            "rotation": 0.0,
+            "dx": 0.0,
+            "dy": 0.0,
+            "glyphDy": [
+              -5.949999999999999,
+              -5.221616243247724,
+              -3.2147987199154446,
+              -0.42088634992284824,
+              2.4760736774554823,
+              4.766804512504246
+            ]
+          }
+        },
+        {
+          "timeMs": 13750,
+          "offsetMs": 250,
+          "expected": {
+            "opacity": 0.0,
+            "rotation": 0.0,
+            "dx": 0.0,
+            "dy": 0.0,
+            "glyphDy": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "timeMs": 13875,
+          "offsetMs": 0,
+          "expected": {
+            "opacity": 0.5,
+            "rotation": 0.0,
+            "dx": 0.0,
+            "dy": 0.0,
+            "glyphDy": [
+              -4.207285348059965,
+              -1.6751602102990795,
+              1.2671025701978016,
+              3.899134449763204,
+              5.576522228958602,
+              5.888582878492999
+            ]
+          }
+        },
+        {
+          "timeMs": 13875,
+          "offsetMs": 250,
+          "expected": {
+            "opacity": 0.0,
+            "rotation": 0.0,
+            "dx": 0.0,
+            "dy": 0.0,
+            "glyphDy": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "timeMs": 13999,
+          "offsetMs": 0,
+          "expected": {
+            "opacity": 4.7872e-05,
+            "rotation": 0.0,
+            "dx": 0.0,
+            "dy": 0.0,
+            "glyphDy": [
+              -0.03738470659507926,
+              2.8197174805801937,
+              4.986454487424346,
+              5.932333527067013,
+              5.425770421918894,
+              3.590789487126169
+            ]
+          }
+        },
+        {
+          "timeMs": 13999,
+          "offsetMs": 250,
+          "expected": {
+            "opacity": 0.0,
+            "rotation": 0.0,
+            "dx": 0.0,
+            "dy": 0.0,
+            "glyphDy": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "timeMs": 14000,
+          "offsetMs": 0,
+          "expected": {
+            "opacity": 0.0,
+            "rotation": 0.0,
+            "dx": 0.0,
+            "dy": 0.0,
+            "glyphDy": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "timeMs": 14000,
+          "offsetMs": 250,
+          "expected": {
+            "opacity": 0.0,
+            "rotation": 0.0,
+            "dx": 0.0,
+            "dy": 0.0,
+            "glyphDy": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "wave-max-fast",
+      "effect": {
+        "motion": "wave",
+        "intensity": 1.0,
+        "speed": 3.0,
+        "enterMs": 0,
+        "exitMs": 0
+      },
+      "event": {
+        "startMs": 10000,
+        "endMs": 14000
+      },
+      "fontPx": 68,
+      "glyphCount": 6,
+      "cases": [
+        {
+          "timeMs": 9999,
+          "offsetMs": 0,
+          "expected": {
+            "opacity": 0.0,
+            "rotation": 0.0,
+            "dx": 0.0,
+            "dy": 0.0,
+            "glyphDy": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "timeMs": 9999,
+          "offsetMs": 250,
+          "expected": {
+            "opacity": 1.0,
+            "rotation": 0.0,
+            "dx": 0.0,
+            "dy": 0.0,
+            "glyphDy": [
+              -16.996979990473754,
+              -15.0698724416003,
+              -9.453134538847683,
+              -1.5219396113923342,
+              6.781879212431439,
+              13.425257478745625
+            ]
+          }
+        },
+        {
+          "timeMs": 10000,
+          "offsetMs": 0,
+          "expected": {
+            "opacity": 1.0,
+            "rotation": 0.0,
+            "dx": 0.0,
+            "dy": 0.0,
+            "glyphDy": [
+              0.0,
+              8.150234156271452,
+              14.30500674173424,
+              16.957414772268926,
+              15.458056256036588,
+              10.174026449767261
+            ]
+          }
+        },
+        {
+          "timeMs": 10000,
+          "offsetMs": 250,
+          "expected": {
+            "opacity": 1.0,
+            "rotation": 0.0,
+            "dx": 0.0,
+            "dy": 0.0,
+            "glyphDy": [
+              -17.0,
+              -14.918903552136337,
+              -9.185139199758378,
+              -1.2025324283509524,
+              7.074496221301418,
+              13.619441464297871
+            ]
+          }
+        },
+        {
+          "timeMs": 10062.5,
+          "offsetMs": 0,
+          "expected": {
+            "opacity": 1.0,
+            "rotation": 0.0,
+            "dx": 0.0,
+            "dy": 0.0,
+            "glyphDy": [
+              15.705952052691874,
+              16.902229220829845,
+              13.960251189856471,
+              7.600316786824888,
+              -0.6204402359360897,
+              -8.689291850330209
+            ]
+          }
+        },
+        {
+          "timeMs": 10062.5,
+          "offsetMs": 250,
+          "expected": {
+            "opacity": 1.0,
+            "rotation": 0.0,
+            "dx": 0.0,
+            "dy": 0.0,
+            "glyphDy": [
+              -6.505618350206537,
+              1.8206173036983153,
+              9.701102345409558,
+              15.20641919519213,
+              16.98867428358174,
+              14.611509406621382
+            ]
+          }
+        },
+        {
+          "timeMs": 10125,
+          "offsetMs": 0,
+          "expected": {
+            "opacity": 1.0,
+            "rotation": 0.0,
+            "dx": 0.0,
+            "dy": 0.0,
+            "glyphDy": [
+              12.020815280171309,
+              4.786172029425914,
+              -3.6202930577080337,
+              -11.140384142180608,
+              -15.932920654167447,
+              -16.824522509979992
+            ]
+          }
+        },
+        {
+          "timeMs": 10125,
+          "offsetMs": 250,
+          "expected": {
+            "opacity": 1.0,
+            "rotation": 0.0,
+            "dx": 0.0,
+            "dy": 0.0,
+            "glyphDy": [
+              12.020815280171306,
+              16.312343709741434,
+              16.610041486291085,
+              12.841021811547966,
+              5.928072151045756,
+              -2.436276320776554
+            ]
+          }
+        },
+        {
+          "timeMs": 10250,
+          "offsetMs": 0,
+          "expected": {
+            "opacity": 1.0,
+            "rotation": 0.0,
+            "dx": 0.0,
+            "dy": 0.0,
+            "glyphDy": [
+              -17.0,
+              -14.918903552136337,
+              -9.185139199758378,
+              -1.2025324283509524,
+              7.074496221301418,
+              13.619441464297871
+            ]
+          }
+        },
+        {
+          "timeMs": 10250,
+          "offsetMs": 250,
+          "expected": {
+            "opacity": 1.0,
+            "rotation": 0.0,
+            "dx": 0.0,
+            "dy": 0.0,
+            "glyphDy": [
+              6.245698675651501e-15,
+              -8.150234156271445,
+              -14.305006741734237,
+              -16.957414772268926,
+              -15.45805625603659,
+              -10.174026449767265
+            ]
+          }
+        },
+        {
+          "timeMs": 10500,
+          "offsetMs": 0,
+          "expected": {
+            "opacity": 1.0,
+            "rotation": 0.0,
+            "dx": 0.0,
+            "dy": 0.0,
+            "glyphDy": [
+              6.245698675651501e-15,
+              -8.150234156271445,
+              -14.305006741734237,
+              -16.957414772268926,
+              -15.45805625603659,
+              -10.174026449767265
+            ]
+          }
+        },
+        {
+          "timeMs": 10500,
+          "offsetMs": 250,
+          "expected": {
+            "opacity": 1.0,
+            "rotation": 0.0,
+            "dx": 0.0,
+            "dy": 0.0,
+            "glyphDy": [
+              17.0,
+              14.91890355213634,
+              9.185139199758384,
+              1.2025324283509589,
+              -7.07449622130144,
+              -13.619441464297886
+            ]
+          }
+        },
+        {
+          "timeMs": 11000,
+          "offsetMs": 0,
+          "expected": {
+            "opacity": 1.0,
+            "rotation": 0.0,
+            "dx": 0.0,
+            "dy": 0.0,
+            "glyphDy": [
+              -1.2491397351303002e-14,
+              8.15023415627144,
+              14.305006741734234,
+              16.957414772268923,
+              15.458056256036595,
+              10.17402644976727
+            ]
+          }
+        },
+        {
+          "timeMs": 11000,
+          "offsetMs": 250,
+          "expected": {
+            "opacity": 1.0,
+            "rotation": 0.0,
+            "dx": 0.0,
+            "dy": 0.0,
+            "glyphDy": [
+              -17.0,
+              -14.918903552136358,
+              -9.185139199758414,
+              -1.2025324283509953,
+              7.074496221301379,
+              13.619441464297847
+            ]
+          }
+        },
+        {
+          "timeMs": 11250,
+          "offsetMs": 0,
+          "expected": {
+            "opacity": 1.0,
+            "rotation": 0.0,
+            "dx": 0.0,
+            "dy": 0.0,
+            "glyphDy": [
+              -17.0,
+              -14.918903552136358,
+              -9.185139199758414,
+              -1.2025324283509953,
+              7.074496221301379,
+              13.619441464297847
+            ]
+          }
+        },
+        {
+          "timeMs": 11250,
+          "offsetMs": 250,
+          "expected": {
+            "opacity": 1.0,
+            "rotation": 0.0,
+            "dx": 0.0,
+            "dy": 0.0,
+            "glyphDy": [
+              1.8737096026954503e-14,
+              -8.150234156271434,
+              -14.305006741734232,
+              -16.957414772268923,
+              -15.458056256036597,
+              -10.174026449767275
+            ]
+          }
+        },
+        {
+          "timeMs": 12000,
+          "offsetMs": 0,
+          "expected": {
+            "opacity": 1.0,
+            "rotation": 0.0,
+            "dx": 0.0,
+            "dy": 0.0,
+            "glyphDy": [
+              -2.4982794702606005e-14,
+              8.150234156271429,
+              14.305006741734227,
+              16.957414772268923,
+              15.458056256036599,
+              10.17402644976728
+            ]
+          }
+        },
+        {
+          "timeMs": 12000,
+          "offsetMs": 250,
+          "expected": {
+            "opacity": 1.0,
+            "rotation": 0.0,
+            "dx": 0.0,
+            "dy": 0.0,
+            "glyphDy": [
+              -17.0,
+              -14.918903552136364,
+              -9.185139199758424,
+              -1.2025324283510077,
+              7.074496221301367,
+              13.61944146429784
+            ]
+          }
+        },
+        {
+          "timeMs": 13750,
+          "offsetMs": 0,
+          "expected": {
+            "opacity": 1.0,
+            "rotation": 0.0,
+            "dx": 0.0,
+            "dy": 0.0,
+            "glyphDy": [
+              17.0,
+              14.918903552136344,
+              9.185139199758389,
+              1.2025324283509662,
+              -7.0744962213014055,
+              -13.619441464297864
+            ]
+          }
+        },
+        {
+          "timeMs": 13750,
+          "offsetMs": 250,
+          "expected": {
+            "opacity": 0.0,
+            "rotation": 0.0,
+            "dx": 0.0,
+            "dy": 0.0,
+            "glyphDy": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "timeMs": 13875,
+          "offsetMs": 0,
+          "expected": {
+            "opacity": 1.0,
+            "rotation": 0.0,
+            "dx": 0.0,
+            "dy": 0.0,
+            "glyphDy": [
+              -12.020815280171199,
+              -16.312343709741395,
+              -16.61004148629112,
+              -12.841021811548076,
+              -5.92807215104591,
+              2.4362763207763907
+            ]
+          }
+        },
+        {
+          "timeMs": 13875,
+          "offsetMs": 250,
+          "expected": {
+            "opacity": 0.0,
+            "rotation": 0.0,
+            "dx": 0.0,
+            "dy": 0.0,
+            "glyphDy": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "timeMs": 13999,
+          "offsetMs": 0,
+          "expected": {
+            "opacity": 1.0,
+            "rotation": 0.0,
+            "dx": 0.0,
+            "dy": 0.0,
+            "glyphDy": [
+              -0.3204234751619086,
+              7.867588232355336,
+              14.1293399488598,
+              16.931736467925404,
+              15.588653384689454,
+              10.428924279588198
+            ]
+          }
+        },
+        {
+          "timeMs": 13999,
+          "offsetMs": 250,
+          "expected": {
+            "opacity": 0.0,
+            "rotation": 0.0,
+            "dx": 0.0,
+            "dy": 0.0,
+            "glyphDy": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "timeMs": 14000,
+          "offsetMs": 0,
+          "expected": {
+            "opacity": 0.0,
+            "rotation": 0.0,
+            "dx": 0.0,
+            "dy": 0.0,
+            "glyphDy": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "timeMs": 14000,
+          "offsetMs": 250,
+          "expected": {
+            "opacity": 0.0,
+            "rotation": 0.0,
+            "dx": 0.0,
+            "dy": 0.0,
+            "glyphDy": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "wave-zero-intensity",
+      "effect": {
+        "motion": "wave",
+        "intensity": 0.0,
+        "speed": 1.0,
+        "enterMs": 0,
+        "exitMs": 0
+      },
+      "event": {
+        "startMs": 10000,
+        "endMs": 14000
+      },
+      "fontPx": 68,
+      "glyphCount": 6,
+      "cases": [
+        {
+          "timeMs": 9999,
+          "offsetMs": 0,
+          "expected": {
+            "opacity": 0.0,
+            "rotation": 0.0,
+            "dx": 0.0,
+            "dy": 0.0,
+            "glyphDy": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "timeMs": 9999,
+          "offsetMs": 250,
+          "expected": {
+            "opacity": 1.0,
+            "rotation": 0.0,
+            "dx": 0.0,
+            "dy": 0.0,
+            "glyphDy": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              -0.0,
+              -0.0
+            ]
+          }
+        },
+        {
+          "timeMs": 10000,
+          "offsetMs": 0,
+          "expected": {
+            "opacity": 1.0,
+            "rotation": 0.0,
+            "dx": 0.0,
+            "dy": 0.0,
+            "glyphDy": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "timeMs": 10000,
+          "offsetMs": 250,
+          "expected": {
+            "opacity": 1.0,
+            "rotation": 0.0,
+            "dx": 0.0,
+            "dy": 0.0,
+            "glyphDy": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              -0.0,
+              -0.0
+            ]
+          }
+        },
+        {
+          "timeMs": 10062.5,
+          "offsetMs": 0,
+          "expected": {
+            "opacity": 1.0,
+            "rotation": 0.0,
+            "dx": 0.0,
+            "dy": 0.0,
+            "glyphDy": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "timeMs": 10062.5,
+          "offsetMs": 250,
+          "expected": {
+            "opacity": 1.0,
+            "rotation": 0.0,
+            "dx": 0.0,
+            "dy": 0.0,
+            "glyphDy": [
+              0.0,
+              0.0,
+              0.0,
+              -0.0,
+              -0.0,
+              -0.0
+            ]
+          }
+        },
+        {
+          "timeMs": 10125,
+          "offsetMs": 0,
+          "expected": {
+            "opacity": 1.0,
+            "rotation": 0.0,
+            "dx": 0.0,
+            "dy": 0.0,
+            "glyphDy": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              -0.0
+            ]
+          }
+        },
+        {
+          "timeMs": 10125,
+          "offsetMs": 250,
+          "expected": {
+            "opacity": 1.0,
+            "rotation": 0.0,
+            "dx": 0.0,
+            "dy": 0.0,
+            "glyphDy": [
+              0.0,
+              0.0,
+              -0.0,
+              -0.0,
+              -0.0,
+              -0.0
+            ]
+          }
+        },
+        {
+          "timeMs": 10250,
+          "offsetMs": 0,
+          "expected": {
+            "opacity": 1.0,
+            "rotation": 0.0,
+            "dx": 0.0,
+            "dy": 0.0,
+            "glyphDy": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              -0.0,
+              -0.0
+            ]
+          }
+        },
+        {
+          "timeMs": 10250,
+          "offsetMs": 250,
+          "expected": {
+            "opacity": 1.0,
+            "rotation": 0.0,
+            "dx": 0.0,
+            "dy": 0.0,
+            "glyphDy": [
+              0.0,
+              -0.0,
+              -0.0,
+              -0.0,
+              -0.0,
+              -0.0
+            ]
+          }
+        },
+        {
+          "timeMs": 10500,
+          "offsetMs": 0,
+          "expected": {
+            "opacity": 1.0,
+            "rotation": 0.0,
+            "dx": 0.0,
+            "dy": 0.0,
+            "glyphDy": [
+              0.0,
+              -0.0,
+              -0.0,
+              -0.0,
+              -0.0,
+              -0.0
+            ]
+          }
+        },
+        {
+          "timeMs": 10500,
+          "offsetMs": 250,
+          "expected": {
+            "opacity": 1.0,
+            "rotation": 0.0,
+            "dx": 0.0,
+            "dy": 0.0,
+            "glyphDy": [
+              -0.0,
+              -0.0,
+              -0.0,
+              -0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "timeMs": 11000,
+          "offsetMs": 0,
+          "expected": {
+            "opacity": 1.0,
+            "rotation": 0.0,
+            "dx": 0.0,
+            "dy": 0.0,
+            "glyphDy": [
+              -0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "timeMs": 11000,
+          "offsetMs": 250,
+          "expected": {
+            "opacity": 1.0,
+            "rotation": 0.0,
+            "dx": 0.0,
+            "dy": 0.0,
+            "glyphDy": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              -0.0,
+              -0.0
+            ]
+          }
+        },
+        {
+          "timeMs": 11250,
+          "offsetMs": 0,
+          "expected": {
+            "opacity": 1.0,
+            "rotation": 0.0,
+            "dx": 0.0,
+            "dy": 0.0,
+            "glyphDy": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              -0.0,
+              -0.0
+            ]
+          }
+        },
+        {
+          "timeMs": 11250,
+          "offsetMs": 250,
+          "expected": {
+            "opacity": 1.0,
+            "rotation": 0.0,
+            "dx": 0.0,
+            "dy": 0.0,
+            "glyphDy": [
+              0.0,
+              -0.0,
+              -0.0,
+              -0.0,
+              -0.0,
+              -0.0
+            ]
+          }
+        },
+        {
+          "timeMs": 12000,
+          "offsetMs": 0,
+          "expected": {
+            "opacity": 1.0,
+            "rotation": 0.0,
+            "dx": 0.0,
+            "dy": 0.0,
+            "glyphDy": [
+              -0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "timeMs": 12000,
+          "offsetMs": 250,
+          "expected": {
+            "opacity": 1.0,
+            "rotation": 0.0,
+            "dx": 0.0,
+            "dy": 0.0,
+            "glyphDy": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              -0.0,
+              -0.0
+            ]
+          }
+        },
+        {
+          "timeMs": 13750,
+          "offsetMs": 0,
+          "expected": {
+            "opacity": 1.0,
+            "rotation": 0.0,
+            "dx": 0.0,
+            "dy": 0.0,
+            "glyphDy": [
+              -0.0,
+              -0.0,
+              -0.0,
+              -0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "timeMs": 13750,
+          "offsetMs": 250,
+          "expected": {
+            "opacity": 0.0,
+            "rotation": 0.0,
+            "dx": 0.0,
+            "dy": 0.0,
+            "glyphDy": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "timeMs": 13875,
+          "offsetMs": 0,
+          "expected": {
+            "opacity": 1.0,
+            "rotation": 0.0,
+            "dx": 0.0,
+            "dy": 0.0,
+            "glyphDy": [
+              -0.0,
+              -0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "timeMs": 13875,
+          "offsetMs": 250,
+          "expected": {
+            "opacity": 0.0,
+            "rotation": 0.0,
+            "dx": 0.0,
+            "dy": 0.0,
+            "glyphDy": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "timeMs": 13999,
+          "offsetMs": 0,
+          "expected": {
+            "opacity": 1.0,
+            "rotation": 0.0,
+            "dx": 0.0,
+            "dy": 0.0,
+            "glyphDy": [
+              -0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "timeMs": 13999,
+          "offsetMs": 250,
+          "expected": {
+            "opacity": 0.0,
+            "rotation": 0.0,
+            "dx": 0.0,
+            "dy": 0.0,
+            "glyphDy": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "timeMs": 14000,
+          "offsetMs": 0,
+          "expected": {
+            "opacity": 0.0,
+            "rotation": 0.0,
+            "dx": 0.0,
+            "dy": 0.0,
+            "glyphDy": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "timeMs": 14000,
+          "offsetMs": 250,
+          "expected": {
+            "opacity": 0.0,
+            "rotation": 0.0,
+            "dx": 0.0,
+            "dy": 0.0,
+            "glyphDy": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "wobble-default",
+      "effect": {
+        "motion": "wobble",
+        "intensity": 0.35,
+        "speed": 1.0,
+        "enterMs": 250,
+        "exitMs": 250
+      },
+      "event": {
+        "startMs": 10000,
+        "endMs": 14000
+      },
+      "fontPx": 68,
+      "glyphCount": 6,
+      "cases": [
+        {
+          "timeMs": 9999,
+          "offsetMs": 0,
+          "expected": {
+            "opacity": 0.0,
+            "rotation": 0.0,
+            "dx": 0.0,
+            "dy": 0.0,
+            "glyphDy": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "timeMs": 9999,
+          "offsetMs": 250,
+          "expected": {
+            "opacity": 0.999952128,
+            "rotation": 0.034800670788638854,
+            "dx": 1.8078312814413164,
+            "dy": 0.0,
+            "glyphDy": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "timeMs": 10000,
+          "offsetMs": 0,
+          "expected": {
+            "opacity": 0.0,
+            "rotation": 0.0,
+            "dx": 0.0,
+            "dy": 0.0,
+            "glyphDy": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "timeMs": 10000,
+          "offsetMs": 250,
+          "expected": {
+            "opacity": 1.0,
+            "rotation": 0.034858041921984814,
+            "dx": 1.8108116070259723,
+            "dy": 0.0,
+            "glyphDy": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "timeMs": 10062.5,
+          "offsetMs": 0,
+          "expected": {
+            "opacity": 0.15625,
+            "rotation": 0.011326064392565218,
+            "dx": 0.5883683572898998,
+            "dy": 0.0,
+            "glyphDy": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "timeMs": 10062.5,
+          "offsetMs": 250,
+          "expected": {
+            "opacity": 1.0,
+            "rotation": 0.036651914291880916,
+            "dx": 1.904,
+            "dy": 0.0,
+            "glyphDy": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "timeMs": 10125,
+          "offsetMs": 0,
+          "expected": {
+            "opacity": 0.5,
+            "rotation": 0.021543454689055327,
+            "dx": 1.1191431203648687,
+            "dy": 0.0,
+            "glyphDy": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "timeMs": 10125,
+          "offsetMs": 250,
+          "expected": {
+            "opacity": 1.0,
+            "rotation": 0.034858041921984814,
+            "dx": 1.8108116070259725,
+            "dy": 0.0,
+            "glyphDy": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "timeMs": 10250,
+          "offsetMs": 0,
+          "expected": {
+            "opacity": 1.0,
+            "rotation": 0.034858041921984814,
+            "dx": 1.8108116070259723,
+            "dy": 0.0,
+            "glyphDy": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "timeMs": 10250,
+          "offsetMs": 250,
+          "expected": {
+            "opacity": 1.0,
+            "rotation": 0.02154345468905533,
+            "dx": 1.119143120364869,
+            "dy": 0.0,
+            "glyphDy": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "timeMs": 10500,
+          "offsetMs": 0,
+          "expected": {
+            "opacity": 1.0,
+            "rotation": 0.02154345468905533,
+            "dx": 1.119143120364869,
+            "dy": 0.0,
+            "glyphDy": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "timeMs": 10500,
+          "offsetMs": 250,
+          "expected": {
+            "opacity": 1.0,
+            "rotation": -0.021543454689055323,
+            "dx": -1.1191431203648685,
+            "dy": 0.0,
+            "glyphDy": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "timeMs": 11000,
+          "offsetMs": 0,
+          "expected": {
+            "opacity": 1.0,
+            "rotation": -0.034858041921984814,
+            "dx": -1.8108116070259725,
+            "dy": 0.0,
+            "glyphDy": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "timeMs": 11000,
+          "offsetMs": 250,
+          "expected": {
+            "opacity": 1.0,
+            "rotation": -8.977129904035019e-18,
+            "dx": -4.663455011153121e-16,
+            "dy": 0.0,
+            "glyphDy": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "timeMs": 11250,
+          "offsetMs": 0,
+          "expected": {
+            "opacity": 1.0,
+            "rotation": -8.977129904035019e-18,
+            "dx": -4.663455011153121e-16,
+            "dy": 0.0,
+            "glyphDy": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "timeMs": 11250,
+          "offsetMs": 250,
+          "expected": {
+            "opacity": 1.0,
+            "rotation": 0.034858041921984814,
+            "dx": 1.8108116070259723,
+            "dy": 0.0,
+            "glyphDy": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "timeMs": 12000,
+          "offsetMs": 0,
+          "expected": {
+            "opacity": 1.0,
+            "rotation": -0.021543454689055313,
+            "dx": -1.119143120364868,
+            "dy": 0.0,
+            "glyphDy": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "timeMs": 12000,
+          "offsetMs": 250,
+          "expected": {
+            "opacity": 1.0,
+            "rotation": -0.03485804192198482,
+            "dx": -1.8108116070259728,
+            "dy": 0.0,
+            "glyphDy": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "timeMs": 13750,
+          "offsetMs": 0,
+          "expected": {
+            "opacity": 1.0,
+            "rotation": -2.6931389712105053e-17,
+            "dx": -1.3990365033459362e-15,
+            "dy": 0.0,
+            "glyphDy": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "timeMs": 13750,
+          "offsetMs": 250,
+          "expected": {
+            "opacity": 0.0,
+            "rotation": 0.0,
+            "dx": 0.0,
+            "dy": 0.0,
+            "glyphDy": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "timeMs": 13875,
+          "offsetMs": 0,
+          "expected": {
+            "opacity": 0.5,
+            "rotation": 0.021543454689055302,
+            "dx": 1.1191431203648676,
+            "dy": 0.0,
+            "glyphDy": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "timeMs": 13875,
+          "offsetMs": 250,
+          "expected": {
+            "opacity": 0.0,
+            "rotation": 0.0,
+            "dx": 0.0,
+            "dy": 0.0,
+            "glyphDy": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "timeMs": 13999,
+          "offsetMs": 0,
+          "expected": {
+            "opacity": 4.7872e-05,
+            "rotation": 0.034800670788638834,
+            "dx": 1.8078312814413153,
+            "dy": 0.0,
+            "glyphDy": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "timeMs": 13999,
+          "offsetMs": 250,
+          "expected": {
+            "opacity": 0.0,
+            "rotation": 0.0,
+            "dx": 0.0,
+            "dy": 0.0,
+            "glyphDy": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "timeMs": 14000,
+          "offsetMs": 0,
+          "expected": {
+            "opacity": 0.0,
+            "rotation": 0.0,
+            "dx": 0.0,
+            "dy": 0.0,
+            "glyphDy": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "timeMs": 14000,
+          "offsetMs": 250,
+          "expected": {
+            "opacity": 0.0,
+            "rotation": 0.0,
+            "dx": 0.0,
+            "dy": 0.0,
+            "glyphDy": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "wobble-slow",
+      "effect": {
+        "motion": "wobble",
+        "intensity": 1.0,
+        "speed": 0.25,
+        "enterMs": 0,
+        "exitMs": 0
+      },
+      "event": {
+        "startMs": 10000,
+        "endMs": 14000
+      },
+      "fontPx": 68,
+      "glyphCount": 6,
+      "cases": [
+        {
+          "timeMs": 9999,
+          "offsetMs": 0,
+          "expected": {
+            "opacity": 0.0,
+            "rotation": 0.0,
+            "dx": 0.0,
+            "dy": 0.0,
+            "glyphDy": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "timeMs": 9999,
+          "offsetMs": 250,
+          "expected": {
+            "opacity": 1.0,
+            "rotation": 0.03223500444007106,
+            "dx": 1.6745496010147312,
+            "dy": 0.0,
+            "glyphDy": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "timeMs": 10000,
+          "offsetMs": 0,
+          "expected": {
+            "opacity": 1.0,
+            "rotation": 0.0,
+            "dx": 0.0,
+            "dy": 0.0,
+            "glyphDy": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "timeMs": 10000,
+          "offsetMs": 250,
+          "expected": {
+            "opacity": 1.0,
+            "rotation": 0.03236018397875777,
+            "dx": 1.6810524493997139,
+            "dy": 0.0,
+            "glyphDy": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "timeMs": 10062.5,
+          "offsetMs": 0,
+          "expected": {
+            "opacity": 1.0,
+            "rotation": 0.008216217291529866,
+            "dx": 0.4268174807594765,
+            "dy": 0.0,
+            "glyphDy": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "timeMs": 10062.5,
+          "offsetMs": 250,
+          "expected": {
+            "opacity": 1.0,
+            "rotation": 0.04007451532562308,
+            "dx": 2.0817978720660886,
+            "dy": 0.0,
+            "glyphDy": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "timeMs": 10125,
+          "offsetMs": 0,
+          "expected": {
+            "opacity": 1.0,
+            "rotation": 0.016381778871287955,
+            "dx": 0.851003489818856,
+            "dy": 0.0,
+            "glyphDy": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "timeMs": 10125,
+          "offsetMs": 250,
+          "expected": {
+            "opacity": 1.0,
+            "rotation": 0.047541773959377295,
+            "dx": 2.4697083185831343,
+            "dy": 0.0,
+            "glyphDy": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "timeMs": 10250,
+          "offsetMs": 0,
+          "expected": {
+            "opacity": 1.0,
+            "rotation": 0.03236018397875777,
+            "dx": 1.6810524493997139,
+            "dy": 0.0,
+            "glyphDy": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "timeMs": 10250,
+          "offsetMs": 250,
+          "expected": {
+            "opacity": 1.0,
+            "rotation": 0.06155272768301522,
+            "dx": 3.197551772471054,
+            "dy": 0.0,
+            "glyphDy": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "timeMs": 10500,
+          "offsetMs": 0,
+          "expected": {
+            "opacity": 1.0,
+            "rotation": 0.06155272768301522,
+            "dx": 3.197551772471054,
+            "dy": 0.0,
+            "glyphDy": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "timeMs": 10500,
+          "offsetMs": 250,
+          "expected": {
+            "opacity": 1.0,
+            "rotation": 0.08472006153858766,
+            "dx": 4.401052449399715,
+            "dy": 0.0,
+            "glyphDy": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "timeMs": 11000,
+          "offsetMs": 0,
+          "expected": {
+            "opacity": 1.0,
+            "rotation": 0.09959440549138518,
+            "dx": 5.173747448645636,
+            "dy": 0.0,
+            "glyphDy": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "timeMs": 11000,
+          "offsetMs": 250,
+          "expected": {
+            "opacity": 1.0,
+            "rotation": 0.10471975511965977,
+            "dx": 5.44,
+            "dy": 0.0,
+            "glyphDy": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "timeMs": 11250,
+          "offsetMs": 0,
+          "expected": {
+            "opacity": 1.0,
+            "rotation": 0.10471975511965977,
+            "dx": 5.44,
+            "dy": 0.0,
+            "glyphDy": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "timeMs": 11250,
+          "offsetMs": 250,
+          "expected": {
+            "opacity": 1.0,
+            "rotation": 0.0995944054913852,
+            "dx": 5.173747448645636,
+            "dy": 0.0,
+            "glyphDy": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "timeMs": 12000,
+          "offsetMs": 0,
+          "expected": {
+            "opacity": 1.0,
+            "rotation": 0.06155272768301523,
+            "dx": 3.1975517724710545,
+            "dy": 0.0,
+            "glyphDy": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "timeMs": 12000,
+          "offsetMs": 250,
+          "expected": {
+            "opacity": 1.0,
+            "rotation": 0.032360183978757784,
+            "dx": 1.6810524493997145,
+            "dy": 0.0,
+            "glyphDy": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "timeMs": 13750,
+          "offsetMs": 0,
+          "expected": {
+            "opacity": 1.0,
+            "rotation": -0.10471975511965977,
+            "dx": -5.44,
+            "dy": 0.0,
+            "glyphDy": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "timeMs": 13750,
+          "offsetMs": 250,
+          "expected": {
+            "opacity": 0.0,
+            "rotation": 0.0,
+            "dx": 0.0,
+            "dy": 0.0,
+            "glyphDy": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "timeMs": 13875,
+          "offsetMs": 0,
+          "expected": {
+            "opacity": 1.0,
+            "rotation": -0.10343048116166594,
+            "dx": -5.37302457283755,
+            "dy": 0.0,
+            "glyphDy": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "timeMs": 13875,
+          "offsetMs": 250,
+          "expected": {
+            "opacity": 0.0,
+            "rotation": 0.0,
+            "dx": 0.0,
+            "dy": 0.0,
+            "glyphDy": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "timeMs": 13999,
+          "offsetMs": 0,
+          "expected": {
+            "opacity": 1.0,
+            "rotation": -0.09963499185060493,
+            "dx": -5.1758558358730795,
+            "dy": 0.0,
+            "glyphDy": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "timeMs": 13999,
+          "offsetMs": 250,
+          "expected": {
+            "opacity": 0.0,
+            "rotation": 0.0,
+            "dx": 0.0,
+            "dy": 0.0,
+            "glyphDy": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "timeMs": 14000,
+          "offsetMs": 0,
+          "expected": {
+            "opacity": 0.0,
+            "rotation": 0.0,
+            "dx": 0.0,
+            "dy": 0.0,
+            "glyphDy": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "timeMs": 14000,
+          "offsetMs": 250,
+          "expected": {
+            "opacity": 0.0,
+            "rotation": 0.0,
+            "dx": 0.0,
+            "dy": 0.0,
+            "glyphDy": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "fade-short-line",
+      "effect": {
+        "motion": "none",
+        "intensity": 0.35,
+        "speed": 1.0,
+        "enterMs": 250,
+        "exitMs": 250
+      },
+      "event": {
+        "startMs": 0,
+        "endMs": 300
+      },
+      "fontPx": 45,
+      "glyphCount": 1,
+      "cases": [
+        {
+          "timeMs": 0,
+          "offsetMs": 0,
+          "expected": {
+            "opacity": 0.0,
+            "rotation": 0.0,
+            "dx": 0.0,
+            "dy": 0.0,
+            "glyphDy": [
+              0.0
+            ]
+          }
+        },
+        {
+          "timeMs": 75,
+          "offsetMs": 0,
+          "expected": {
+            "opacity": 0.216,
+            "rotation": 0.0,
+            "dx": 0.0,
+            "dy": 0.0,
+            "glyphDy": [
+              0.0
+            ]
+          }
+        },
+        {
+          "timeMs": 150,
+          "offsetMs": 0,
+          "expected": {
+            "opacity": 0.648,
+            "rotation": 0.0,
+            "dx": 0.0,
+            "dy": 0.0,
+            "glyphDy": [
+              0.0
+            ]
+          }
+        },
+        {
+          "timeMs": 225,
+          "offsetMs": 0,
+          "expected": {
+            "opacity": 0.216,
+            "rotation": 0.0,
+            "dx": 0.0,
+            "dy": 0.0,
+            "glyphDy": [
+              0.0
+            ]
+          }
+        },
+        {
+          "timeMs": 299,
+          "offsetMs": 0,
+          "expected": {
+            "opacity": 4.7872e-05,
+            "rotation": 0.0,
+            "dx": 0.0,
+            "dy": 0.0,
+            "glyphDy": [
+              0.0
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
